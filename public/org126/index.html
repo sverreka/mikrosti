@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InnoSti · ORG-126-1</title>
+<meta name="description" content="Practice ORG-126-1 Innovasjon og entreprenørskap: quizzes for all 15 chapters, a mistake bank and a 120-question mock exam. Free.">
+<meta name="theme-color" content="#2f5bd8">
+<link rel="canonical" href="https://xn--kad-zna.no/org126/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="økad">
+<meta property="og:title" content="InnoSti: ORG-126-1 Innovasjon og entreprenørskap">
+<meta property="og:description" content="Chapter quizzes, a mistake bank and a 120-question mock exam. Free.">
+<meta property="og:url" content="https://xn--kad-zna.no/org126/">
+<meta property="og:image" content="https://xn--kad-zna.no/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+a.brand{text-decoration:none;display:flex;align-items:baseline}
+.brand .home{font-size:1.1em;margin-right:6px;color:var(--muted)}
+.tabs{grid-template-columns:repeat(3,1fr)}
+@media (max-width:620px){.tabs{grid-template-columns:repeat(3,1fr)}}
+.stat.ok{color:var(--ok)}
+.chlist{display:grid;gap:10px;margin:14px 0}
+.chap{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px 14px;font:inherit}
+.chap:hover{background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.chap .num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:800;font-size:1.2rem}
+.chap .t{font-weight:800;line-height:1.25}
+.chap .m{color:var(--muted);font-weight:700;font-size:.82rem;margin-top:2px}
+.chap .bar{height:8px;margin-top:6px}
+.chap .go{color:var(--accent);font-weight:800;font-size:.9rem;white-space:nowrap}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;padding:1px 8px;border-radius:99px;background:var(--bad-bg);color:var(--bad);margin-left:6px}
+.big{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px}
+.big b{font-family:var(--display);font-size:2.2rem;color:var(--accent);line-height:1}
+.opt .n{font-family:var(--display)}
+.mtop{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.flagbtn{border:2px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;padding:6px 12px;font-weight:800;font-size:.85rem;margin-top:14px}
+.flagbtn[aria-pressed="true"]{border-color:var(--gold);color:color-mix(in srgb,var(--gold) 60%,var(--ink));background:color-mix(in srgb,var(--gold) 16%,var(--surface))}
+.mnav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.mnav .btn{padding:14px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin:12px 0}
+.grid button{height:40px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums;position:relative}
+.grid button.a{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid button.f::after{content:'';position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--surface)}
+.grid button.cur{outline:3px solid var(--ink);outline-offset:1px}
+.grid button.r{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.grid button.w{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;border:2px solid var(--line)}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev .q{font-weight:800;margin:0 0 6px}
+.rev .yo{color:var(--bad);font-weight:800;margin:0}
+.rev .co{color:var(--ok);font-weight:800;margin:0}
+.rev .ex{margin:4px 0 0;color:var(--muted)}
+.hist{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+.hist td,.hist th{padding:7px 6px;border-top:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.hist th{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.medal svg{width:100%;height:100%;display:block}
+.warn{background:color-mix(in srgb,var(--gold) 16%,var(--surface));border-radius:12px;padding:10px 12px;font-weight:700;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <a class="brand" href="../" title="All subjects"><span class="home" aria-hidden="true">‹</span>InnoSti<small>ORG-126</small></a>
+    <div class="stats">
+      <span class="stat streak" title="Day streak"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5 5 5.6 5 10.5A5 5 0 0 1 7 13c0-2 1-3.4 2-4.3.2 1.6 1 2.6 2 3C11 9 10.8 5.6 12 2z"/></svg><span id="sStreak">0</span></span>
+      <span class="stat ok" title="Questions mastered (answered correctly last time)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span id="sKnown">0</span></span>
+      <span class="stat mist" title="Questions in your mistake bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span id="sMist">0</span></span>
+      <button class="acct guest" id="acct" aria-label="Log in to save progress">Log in<i id="syncDot"></i></button>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-ch" aria-selected="true" data-view="chapters">Chapters</button>
+    <button class="tab" role="tab" id="tab-mock" aria-selected="false" data-view="mock">Mock exam</button>
+    <button class="tab" role="tab" id="tab-mist" aria-selected="false" data-view="mistakes">Mistakes</button>
+  </nav>
+  <main id="view"></main>
+  <footer class="foot"><a href="../privacy.html">Privacy</a></footer>
+</div>
+<div id="overlay"></div>
+<div id="modal"></div>
+
+<script src="questions.js"></script>
+<script src="../common/auth.js"></script>
+<script>
+(function(){
+// ---------- data ----------
+const CH=window.ORG_CHAPTERS, QS=window.ORG_Q;
+const BYID={}; QS.forEach(q=>BYID[q.id]=q);
+const COLORS=['#2f5bd8','#e0662b','#2e9e6f','#b0479e','#c2861a','#2b8fb3','#d6453d','#5a52c9','#3c8f3a','#c25e2d','#7d4bc4','#1f8a8a','#b5534a','#3f6fb5','#8a6d1f'];
+const MOCK_N=120, PER_CH=Math.round(MOCK_N/CH.length);
+const L4='ABCD';
+const ICON={x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11"/><path d="m7 12.5 3.3 3.3L17.5 8.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  no:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="11"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>',
+  crown:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const dayDiff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
+
+// ---------- state ----------
+let S;
+function defaults(){ return {q:{},streak:0,last:null,mocks:[],mock:null,lastMock:null}; }
+function save(){ hud(); Okad.save(S); }
+function st(q){ return S.q[q.id]||null; }
+const known=q=>{const r=st(q);return !!(r&&r.s>=1);};
+const isMistake=q=>{const r=st(q);return !!(r&&r.w>0&&r.s===0);};
+function record(q,ok){
+  const r=S.q[q.id]=S.q[q.id]||{c:0,w:0,s:0};
+  if(ok){r.c++;r.s++;} else {r.w++;r.s=0;r.k=0;}
+  const t=today(); if(S.last!==t){ S.streak=(S.last&&dayDiff(S.last,t)===1)?S.streak+1:1; S.last=t; }
+}
+function hud(){
+  if(S.last&&dayDiff(S.last,today())>1) S.streak=0;
+  $('sStreak').textContent=S.streak; $('sKnown').textContent=QS.filter(known).length; $('sMist').textContent=QS.filter(isMistake).length;
+}
+function chStats(ch){ const qs=QS.filter(q=>q.ch===ch); return {n:qs.length,known:qs.filter(known).length,mist:qs.filter(isMistake).length,seen:qs.filter(st).length}; }
+
+// ---------- views ----------
+let currentView='chapters';
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+function show(v){
+  currentView=v;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));
+  ({chapters:viewChapters,mock:viewMock,mistakes:viewMistakes})[v]($('view'));
+  try{history.replaceState(null,'','#'+v);}catch(e){}
+}
+
+function viewChapters(el){
+  const k=QS.filter(known).length, seen=QS.filter(st).length;
+  const tot=Object.values(S.q).reduce((a,r)=>({c:a.c+r.c,w:a.w+r.w}),{c:0,w:0});
+  el.innerHTML=`<div class="panel"><h2>ORG-126-1 Innovasjon og entreprenørskap</h2>
+    <div class="big"><b>${k}</b><span style="font-weight:800;color:var(--muted)">of ${QS.length} questions mastered</span></div>
+    <div class="bar"><i style="width:${pct(k,QS.length)}%;background:var(--ok)"></i></div>
+    <p>${seen?`${seen} questions seen · ${tot.c+tot.w} answers, ${pct(tot.c,tot.c+tot.w)} % right.`:'Pick a chapter to start. “Mastered” means you answered it correctly the last time you saw it.'}</p>
+    <button class="btn" id="mixGo">Mixed practice: 20 from all chapters</button></div>
+    <div class="chlist">${CH.map((t,i)=>{const c=i+1,s=chStats(c);return `<button class="chap" data-ch="${c}"><span class="num" style="background:${COLORS[i]}">${c}</span><span><span class="t">${esc(t)}</span><span class="m" style="display:block">${s.known}/${s.n} mastered${s.mist?`<span class="badge">${s.mist} mistake${s.mist>1?'s':''}</span>`:''}</span><span class="bar" style="display:block"><i style="width:${pct(s.known,s.n)}%;background:${COLORS[i]}"></i></span></span><span class="go">Quiz ›</span></button>`;}).join('')}</div>`;
+  el.querySelectorAll('.chap').forEach(b=>b.onclick=()=>openChapter(+b.dataset.ch));
+  $('mixGo').onclick=()=>startQuiz({title:'Mixed practice',pool:QS,n:20,order:'smart',color:'var(--accent)'});
+}
+
+let qCfg={n:10,order:'smart'};
+function openChapter(ch){
+  const s=chStats(ch), ov=$('modal');
+  ov.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ctitle"><div class="card pop">
+    <div class="row"><div><div class="qtag" style="color:${COLORS[ch-1]}">Chapter ${ch}</div><h2 id="ctitle">${esc(CH[ch-1])}</h2></div><button class="x" id="cclose" aria-label="Close">${ICON.x}</button></div>
+    <p style="margin:10px 0">${s.known} of ${s.n} mastered · ${s.seen} seen${s.mist?` · ${s.mist} in your mistake bank`:''}</p>
+    <p style="font-weight:800;margin:12px 0 0">Questions</p>
+    <div class="chips" id="cN">${[10,s.n].map(n=>`<button class="chip" aria-pressed="${qCfg.n===n||(n===s.n&&qCfg.n>=s.n)}" data-n="${n}">${n===s.n?'All '+n:n}</button>`).join('')}</div>
+    <p style="font-weight:800;margin:12px 0 0">Order</p>
+    <div class="chips" id="cO"><button class="chip" aria-pressed="${qCfg.order==='smart'}" data-o="smart">New and weakest first</button><button class="chip" aria-pressed="${qCfg.order==='random'}" data-o="random">Random</button>${s.mist?`<button class="chip" aria-pressed="${qCfg.order==='mist'}" data-o="mist">Only my mistakes (${s.mist})</button>`:''}</div>
+    <button class="btn" id="cgo" style="margin-top:16px">Start</button></div></div>`;
+  const close=()=>ov.innerHTML='';
+  ov.querySelector('.sheet').addEventListener('click',e=>{if(e.target.classList.contains('sheet'))close();});
+  $('cclose').onclick=close;
+  ov.querySelectorAll('#cN .chip').forEach(c=>c.onclick=()=>{qCfg.n=+c.dataset.n;ov.querySelectorAll('#cN .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));});
+  ov.querySelectorAll('#cO .chip').forEach(c=>c.onclick=()=>{qCfg.order=c.dataset.o;ov.querySelectorAll('#cO .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));});
+  $('cgo').onclick=()=>{ close(); const pool=QS.filter(q=>q.ch===ch); const order=(qCfg.order==='mist'&&!s.mist)?'smart':qCfg.order;
+    startQuiz({title:'Chapter '+ch,pool:order==='mist'?pool.filter(isMistake):pool,n:qCfg.n,order,color:COLORS[ch-1]}); };
+  $('cgo').focus();
+}
+
+function viewMistakes(el){
+  const all=QS.filter(isMistake);
+  if(!all.length){ el.innerHTML=`<div class="panel"><h2>Your mistake bank is empty</h2><p>Questions you answer wrong, in quizzes or in the mock exam, end up here. Answer them correctly and they disappear.</p></div>`; return; }
+  const by=CH.map((t,i)=>({ch:i+1,t,qs:all.filter(q=>q.ch===i+1)})).filter(x=>x.qs.length);
+  el.innerHTML=`<div class="panel"><h2>${all.length} question${all.length>1?'s':''} to review</h2><p>A correct answer removes the question from the bank.</p>
+    <button class="btn" id="mAll">Practice ${Math.min(20,all.length)} mistakes</button></div>
+    <div class="chlist">${by.map(x=>`<button class="chap" data-ch="${x.ch}"><span class="num" style="background:${COLORS[x.ch-1]}">${x.ch}</span><span><span class="t">${esc(x.t)}</span><span class="m" style="display:block">${x.qs.length} mistake${x.qs.length>1?'s':''}</span></span><span class="go">Practice ›</span></button>`).join('')}</div>`;
+  $('mAll').onclick=()=>startQuiz({title:'Mistakes',pool:all,n:20,order:'random',color:'var(--bad)'});
+  el.querySelectorAll('.chap').forEach(b=>b.onclick=()=>{const ch=+b.dataset.ch;startQuiz({title:'Mistakes · Chapter '+ch,pool:all.filter(q=>q.ch===ch),n:20,order:'random',color:COLORS[ch-1]});});
+}
+
+// ---------- quiz engine ----------
+let Z=null;
+function rank(q){ const r=st(q); if(!r) return Math.random(); if(r.k) return 6+Math.random(); if(r.s===0) return 1+Math.random(); return 2+Math.min(r.s,3)+Math.random(); }
+function pickSet(pool,n,order){ return (order==='random'?shuffle(pool):pool.slice().sort((a,b)=>rank(a)-rank(b))).slice(0,n); }
+function startQuiz(cfg){
+  const qs=pickSet(cfg.pool,cfg.n,cfg.order);
+  Z={...cfg,qs,i:0,sel:null,state:'ask',right:0,missed:[],per:{}};
+  $('overlay').innerHTML=`<div class="lesson" role="dialog" aria-modal="true" aria-label="${esc(cfg.title)}">
+    <div class="lhead"><button class="x" id="zx" aria-label="Quit">${ICON.x}</button><div class="bar"><i id="zprog" style="width:0"></i></div><div class="hearts" style="color:var(--muted)"><span id="zc"></span></div></div>
+    <div class="lbody"><div class="qwrap" id="zw"></div></div>
+    <div class="lfoot" id="zf"><div class="in" id="zfi"></div></div></div>`;
+  $('zx').onclick=()=>{ $('overlay').innerHTML=''; Z=null; show(currentView); };
+  zRender();
+}
+function optsHtml(q,sel,reveal){
+  return `<div class="opts" role="group" aria-label="Answer options">${q.o.map((o,i)=>{let c='opt';if(sel===i)c+=' sel';if(reveal){if(i===q.a)c+=' right';else if(sel===i)c+=' wrong';}return `<button class="${c}" data-v="${i}" ${reveal?'disabled':''}><span class="n">${L4[i]}</span><span>${esc(o)}</span></button>`;}).join('')}</div>`;
+}
+function zRender(){
+  const q=Z.qs[Z.i]; Z.sel=null; Z.state='ask';
+  $('zprog').style.width=(Z.i/Z.qs.length*100)+'%'; $('zc').textContent=(Z.i+1)+'/'+Z.qs.length;
+  const w=$('zw');
+  w.innerHTML=`<div class="qtag" style="color:${COLORS[q.ch-1]}">Chapter ${q.ch} · ${esc(CH[q.ch-1])}</div><p class="qtext">${esc(q.q)}</p>${optsHtml(q,null,false)}`;
+  w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); w.parentElement.scrollTop=0;
+  w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>zSelect(+b.dataset.v));
+  zFootAsk();
+}
+function zSelect(v){ if(Z.state!=='ask'||v>=Z.qs[Z.i].o.length) return; Z.sel=v; $('zw').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v)); zFootAsk(); }
+function zSkipCandidate(){ const used=new Set(Z.qs.map(q=>q.id).concat(Z.skipped||[])); const pool=Z.pool.filter(q=>!used.has(q.id)); return pool.length?pool.sort((a,b)=>rank(a)-rank(b))[0]:null; }
+function zFootAsk(){
+  $('zf').className='lfoot';
+  const can=!!zSkipCandidate();
+  $('zfi').innerHTML=`<div class="footrow">${can?'<button class="btn skip" id="zskip" title="Replace this question with another one">Skip</button>':''}<button class="btn" id="zchk" ${Z.sel==null?'disabled':''}>Check</button></div>`;
+  $('zchk').onclick=zCheck;
+  const sk=$('zskip'); if(sk) sk.onclick=()=>{ const old=Z.qs[Z.i],n=zSkipCandidate(); if(!n) return; Z.skipped=(Z.skipped||[]).concat(old.id); const r=S.q[old.id]=S.q[old.id]||{c:0,w:0,s:0}; r.k=1; save(); Z.qs[Z.i]=n; zRender(); };
+}
+function zCheck(){
+  if(Z.sel==null||Z.state!=='ask') return;
+  const q=Z.qs[Z.i], ok=Z.sel===q.a; Z.state='fb';
+  record(q,ok); save();
+  const p=Z.per[q.ch]=Z.per[q.ch]||{c:0,n:0}; p.n++; if(ok){p.c++;Z.right++;} else Z.missed.push({q,sel:Z.sel});
+  const w=$('zw'); w.querySelector('.opts').outerHTML=optsHtml(q,Z.sel,true);
+  $('zf').className='lfoot '+(ok?'ok':'bad');
+  const praise=['Spot on!','Brilliant!','That’s the way!','Nice work!','Exactly!'];
+  $('zfi').innerHTML=`<div class="fb" role="status"><h3>${ok?ICON.ok+praise[Math.floor(Math.random()*praise.length)]:ICON.no+'Not quite'}</h3>
+    ${ok?'':`<div class="cmp"><div><span>Your answer</span>${L4[Z.sel]}. ${esc(q.o[Z.sel])}</div><div><span>Correct answer</span>${L4[q.a]}. ${esc(q.o[q.a])}</div></div>`}
+    <p>${esc(q.e)}</p><button class="rep" id="zrep" type="button">Something wrong with this question? Report it</button></div>
+    <button class="btn" id="zcont">${Z.i===Z.qs.length-1?'See results':ok?'Continue':'Got it, continue'}</button>`;
+  $('zrep').onclick=()=>openReport(q);
+  const c=$('zcont'); c.onclick=zNext; c.focus();
+}
+function zNext(){ Z.i++; if(Z.i<Z.qs.length) zRender(); else zDone(); }
+function zDone(){
+  const n=Z.qs.length, acc=pct(Z.right,n);
+  $('zprog').style.width='100%'; $('zf').style.display='none';
+  const rows=Object.keys(Z.per).map(c=>{const p=Z.per[c];return `<div class="brow"><span>Chapter ${c}</span><span style="text-align:right;font-variant-numeric:tabular-nums">${p.c}/${p.n}</span></div><div class="bar" style="height:8px;margin-bottom:6px"><i style="width:${p.c/p.n*100}%;background:${COLORS[c-1]}"></i></div>`;}).join('');
+  document.querySelector('#overlay .lbody').innerHTML=`<div class="result"><div class="medal pop" style="color:${acc>=80?'var(--gold)':'var(--accent)'}">${acc>=80?ICON.crown:ICON.book}</div><h2>${Z.right} of ${n} correct</h2>
+    <div class="tiles"><div class="tile"><div class="h" style="background:var(--ok)">Correct</div><div class="v">${Z.right}/${n}</div></div><div class="tile"><div class="h" style="background:var(--accent)">Accuracy</div><div class="v">${acc}%</div></div><div class="tile"><div class="h" style="background:#f07a1a">Streak</div><div class="v">${S.streak}</div></div></div>
+    ${Object.keys(Z.per).length>1?`<div class="breakdown">${rows}</div>`:''}
+    ${Z.missed.length?`<div class="panel" style="width:100%;text-align:left;margin:0"><h2 style="font-size:1.1rem">Review what you missed</h2>${Z.missed.map(m=>reviewItem(m.q,m.sel)).join('')}</div>`:'<p style="color:var(--ok);margin:0;font-weight:800">Everything right. Well done!</p>'}
+    <button class="btn" id="zagain">New round</button><button class="btn ghost" id="zdone">Back</button></div>`;
+  const cfg={title:Z.title,pool:Z.title.startsWith('Mistakes')?Z.pool.filter(isMistake):Z.pool,n:Z.n,order:Z.order,color:Z.color};
+  $('zagain').onclick=()=>{ if(!cfg.pool.length){ $('overlay').innerHTML=''; Z=null; show(currentView); return; } startQuiz(cfg); };
+  $('zdone').onclick=()=>{ $('overlay').innerHTML=''; Z=null; show(currentView); };
+  $('zdone').focus();
+}
+function reviewItem(q,sel){
+  return `<div class="rev"><p class="q">${esc(q.q)}</p>${sel==null?'<p class="yo">Not answered</p>':sel!==q.a?`<p class="yo">Your answer: ${L4[sel]}. ${esc(q.o[sel])}</p>`:''}<p class="co">${sel===q.a?'Your answer (correct)':'Correct'}: ${L4[q.a]}. ${esc(q.o[q.a])}</p><p class="ex">${esc(q.e)}</p></div>`;
+}
+
+// ---------- report ----------
+function closeModal(){ $('modal').innerHTML=''; }
+function openReport(q){
+  const m=$('modal');
+  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rtitle"><div class="card pop">
+    <div class="row"><div><div class="qtag">Report a problem</div><h2 id="rtitle">What’s wrong?</h2></div><button class="x" id="rclose" aria-label="Close">${ICON.x}</button></div>
+    <div class="rchips">${['The answer is wrong','The question is unclear','Typo or formatting','The explanation is wrong'].map(t=>`<button type="button" class="chip" aria-pressed="false">${t}</button>`).join('')}</div>
+    <label for="rmsg" style="font-weight:800;font-size:.85rem">Details (optional)</label>
+    <textarea id="rmsg" class="rtext" maxlength="900"></textarea>
+    <p class="amsg" id="rstat" role="status"></p><button class="btn" id="rsend">Send report</button></div></div>`;
+  const chips=[...m.querySelectorAll('.chip')]; chips.forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'));
+  m.querySelector('.sheet').addEventListener('click',e=>{if(e.target.classList.contains('sheet'))closeModal();});
+  $('rclose').onclick=closeModal;
+  $('rsend').onclick=async()=>{
+    const msg=[chips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.textContent).join(', '),$('rmsg').value.trim()].filter(Boolean).join(': ');
+    const s=$('rstat'),b=$('rsend');
+    if(msg.length<3){s.className='amsg err';s.textContent='Pick a reason or write a few words.';return;}
+    b.disabled=true;b.textContent='Sending …';
+    try{ await Okad.report('org126-'+q.id,(q.q+' | '+q.o.map((o,i)=>L4[i]+'. '+o).join(' / ')+' | Key: '+L4[q.a]).slice(0,1990),msg.slice(0,1000)); s.className='amsg ok'; s.textContent='Thanks! The report has been sent.'; b.textContent='Sent'; setTimeout(closeModal,1200); }
+    catch(e){ s.className='amsg err'; s.textContent='Could not send the report. Try again in a bit.'; b.disabled=false; b.textContent='Send report'; }
+  };
+}
+
+// ---------- mock exam ----------
+let M=null, mTimer=null;
+function viewMock(el){
+  const run=S.mock, hist=S.mocks||[];
+  const best=hist.length?Math.max(...hist.map(h=>h.score)):null;
+  el.innerHTML=`<div class="panel"><h2>Mock exam</h2>
+    <p>${MOCK_N} questions picked at random from all ${CH.length} chapters (${PER_CH} from each). Like the real exam, you don’t see whether you were right until you submit. You can go back, change answers and flag questions to look at again. Your answers are saved, so you can stop and continue later.</p>
+    ${run?`<div class="warn">Mock exam in progress: ${Object.keys(run.ans).length} of ${run.ids.length} answered.</div><button class="btn" id="mResume">Continue mock exam</button><button class="btn ghost" id="mDiscard" style="margin-top:10px">Discard and start a new one</button>`:`<button class="btn" id="mStart">Start mock exam</button>`}
+    </div>
+    <div class="panel"><h2>Your results</h2>
+    ${hist.length?`<p>Best: <b>${best} / ${MOCK_N}</b> (${pct(best,MOCK_N)} %). Wrong answers go to your mistake bank.</p>
+      <table class="hist"><tr><th>Date</th><th>Score</th><th>%</th><th>Time</th></tr>${hist.slice().reverse().slice(0,10).map(h=>`<tr><td>${new Date(h.t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</td><td>${h.score} / ${h.n}</td><td>${pct(h.score,h.n)} %</td><td>${mmss(h.dur)}</td></tr>`).join('')}</table>
+      ${S.lastMock?'<button class="btn ghost" id="mLast" style="margin-top:12px">Review the last mock exam</button>':''}`
+    :'<p>No mock exams yet.</p>'}</div>`;
+  const s=$('mStart'); if(s) s.onclick=newMock;
+  const r=$('mResume'); if(r) r.onclick=()=>openMock();
+  const d=$('mDiscard'); if(d) d.onclick=()=>{ if(d.dataset.sure){ S.mock=null; save(); newMock(); } else { d.dataset.sure='1'; d.textContent='Tap again to discard your answers'; } };
+  const l=$('mLast'); if(l) l.onclick=()=>mockResults(S.lastMock,true);
+}
+function newMock(){
+  const ids=[]; for(let c=1;c<=CH.length;c++) ids.push(...shuffle(QS.filter(q=>q.ch===c)).slice(0,PER_CH).map(q=>q.id));
+  S.mock={ids:shuffle(ids),ans:{},flag:{},start:Date.now(),spent:0,i:0}; save(); openMock();
+}
+function openMock(){
+  M=S.mock; M.resumed=Date.now();
+  $('overlay').innerHTML=`<div class="lesson" role="dialog" aria-modal="true" aria-label="Mock exam">
+    <div class="lhead"><button class="x" id="mx" aria-label="Save and close">${ICON.x}</button><div class="bar"><i id="mprog" style="width:0"></i></div><div class="mtop"><span id="mtime">0:00</span></div></div>
+    <div class="lbody"><div class="qwrap" id="mw"></div></div>
+    <div class="lfoot" id="mf"><div class="in" id="mfi"></div></div></div>`;
+  $('mx').onclick=()=>{ mPause(); $('overlay').innerHTML=''; M=null; show('mock'); };
+  clearInterval(mTimer); mTimer=setInterval(()=>{ const t=$('mtime'); if(t&&M) t.textContent=mmss(M.spent+(Date.now()-M.resumed)); },1000);
+  mRender();
+}
+function mPause(){ if(!M) return; clearInterval(mTimer); M.spent+=Date.now()-M.resumed; M.resumed=Date.now(); S.mock=M; save(); }
+function mRender(){
+  const q=BYID[M.ids[M.i]], sel=M.ans[q.id], answered=Object.keys(M.ans).length;
+  $('mprog').style.width=(answered/M.ids.length*100)+'%';
+  $('mtime').textContent=mmss(M.spent+(Date.now()-M.resumed));
+  const w=$('mw');
+  w.innerHTML=`<div class="qtag" style="color:var(--muted)">Question ${M.i+1} of ${M.ids.length} · ${answered} answered</div><p class="qtext">${esc(q.q)}</p>${optsHtml(q,sel==null?null:sel,false)}
+    <button class="flagbtn" id="mflag" aria-pressed="${!!M.flag[q.id]}">${M.flag[q.id]?'Flagged':'Flag for review'}</button>`;
+  w.parentElement.scrollTop=0;
+  w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>mSelect(+b.dataset.v));
+  $('mflag').onclick=()=>{ if(M.flag[q.id]) delete M.flag[q.id]; else M.flag[q.id]=1; S.mock=M; save(); mRender(); };
+  const last=M.i===M.ids.length-1;
+  $('mf').className='lfoot';
+  $('mfi').innerHTML=`<div class="mnav"><button class="btn ghost" id="mprev" ${M.i===0?'disabled':''}>‹ Back</button><button class="btn ghost" id="mgrid" style="padding:14px 16px">Overview</button><button class="btn" id="mnext">${last?'Finish':'Next ›'}</button></div>`;
+  $('mprev').onclick=()=>{ if(M.i>0){M.i--;S.mock=M;mRender();} };
+  $('mnext').onclick=()=>{ if(last) mOverview(); else { M.i++; S.mock=M; save(); mRender(); } };
+  $('mgrid').onclick=mOverview;
+}
+function mSelect(v){ const q=BYID[M.ids[M.i]]; if(v>=q.o.length) return; M.ans[q.id]=v; S.mock=M; save(); $('mw').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v)); $('mprog').style.width=(Object.keys(M.ans).length/M.ids.length*100)+'%'; }
+function mOverview(){
+  const n=M.ids.length, answered=M.ids.filter(id=>M.ans[id]!=null).length, flagged=M.ids.filter(id=>M.flag[id]).length, open=n-answered;
+  $('mw').innerHTML=`<h2 style="font-family:var(--display);font-size:1.5rem">Overview</h2>
+    <p style="margin:6px 0;color:var(--muted);font-weight:700">${answered} of ${n} answered${flagged?` · ${flagged} flagged`:''}. Tap a number to go to that question.</p>
+    <div class="legend"><span><i style="background:var(--accent);border-color:var(--accent)"></i>Answered</span><span><i></i>Not answered</span><span><i style="background:var(--gold);border-color:var(--gold);border-radius:50%"></i>Flagged</span></div>
+    <div class="grid">${M.ids.map((id,i)=>`<button class="${M.ans[id]!=null?'a':''} ${M.flag[id]?'f':''} ${i===M.i?'cur':''}" data-i="${i}" aria-label="Question ${i+1}${M.ans[id]!=null?', answered':''}${M.flag[id]?', flagged':''}">${i+1}</button>`).join('')}</div>
+    ${open?`<div class="warn">${open} question${open>1?'s are':' is'} not answered. Unanswered questions count as wrong.</div>`:''}`;
+  $('mw').querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{ M.i=+b.dataset.i; S.mock=M; mRender(); });
+  $('mfi').innerHTML=`<div class="mnav" style="grid-template-columns:1fr 1fr"><button class="btn ghost" id="mback">Back to questions</button><button class="btn" id="msub">Submit</button></div>`;
+  $('mback').onclick=mRender;
+  $('msub').onclick=()=>{ const b=$('msub'); if(open&&!b.dataset.sure){ b.dataset.sure='1'; b.textContent=`Submit with ${open} unanswered`; b.classList.add('danger'); return; } mSubmit(); };
+}
+function mSubmit(){
+  mPause();
+  const run=S.mock; let score=0; const per={};
+  run.ids.forEach(id=>{ const q=BYID[id], a=run.ans[id], ok=a===q.a; const p=per[q.ch]=per[q.ch]||[0,0]; p[1]++; if(ok){p[0]++;score++;} if(a!=null) record(q,ok); });
+  const res={t:Date.now(),dur:run.spent,score,n:run.ids.length,per};
+  S.mocks=(S.mocks||[]).concat(res).slice(-30);
+  S.lastMock={ids:run.ids,ans:run.ans,flag:run.flag,score,n:run.ids.length,dur:run.spent,t:res.t,per};
+  S.mock=null; save(); M=null;
+  mockResults(S.lastMock,false);
+}
+function mockResults(r,fromHistory){
+  if(!$('overlay').innerHTML){
+    $('overlay').innerHTML=`<div class="lesson" role="dialog" aria-modal="true" aria-label="Mock exam results"><div class="lhead"><button class="x" id="mx" aria-label="Close">${ICON.x}</button><div class="bar"><i style="width:100%"></i></div><div class="mtop"></div></div><div class="lbody"><div class="qwrap" id="mw"></div></div></div>`;
+  } else { $('mf').style.display='none'; }
+  $('mx').onclick=()=>{ $('overlay').innerHTML=''; show('mock'); };
+  const wrong=r.ids.filter(id=>r.ans[id]!=null&&r.ans[id]!==BYID[id].a), open=r.ids.filter(id=>r.ans[id]==null), flagged=r.ids.filter(id=>r.flag&&r.flag[id]);
+  const p=pct(r.score,r.n);
+  const rows=Object.keys(r.per).sort((a,b)=>a-b).map(c=>{const [k,n]=r.per[c];return `<div class="brow"><span>${c}. ${esc(CH[c-1])}</span><span style="text-align:right;font-variant-numeric:tabular-nums">${k}/${n}</span></div><div class="bar" style="height:8px;margin-bottom:6px"><i style="width:${n?k/n*100:0}%;background:${COLORS[c-1]}"></i></div>`;}).join('');
+  const weakest=Object.keys(r.per).map(c=>({c:+c,f:r.per[c][0]/r.per[c][1]})).sort((a,b)=>a.f-b.f).slice(0,3).filter(x=>x.f<1);
+  $('mw').innerHTML=`<div class="result" style="padding-top:10px"><div class="medal pop" style="color:var(--gold)">${ICON.crown}</div><h2>${r.score} of ${r.n} correct</h2>
+    <div class="tiles"><div class="tile"><div class="h" style="background:var(--accent)">Score</div><div class="v">${p}%</div></div><div class="tile"><div class="h" style="background:var(--bad)">Wrong</div><div class="v">${wrong.length+open.length}</div></div><div class="tile"><div class="h" style="background:var(--muted)">Time</div><div class="v" style="font-size:1.3rem">${mmss(r.dur)}</div></div></div>
+    ${weakest.length?`<p style="margin:0;font-weight:700">Weakest chapters: ${weakest.map(x=>`${x.c}. ${esc(CH[x.c-1])}`).join(' · ')}</p>`:''}
+    <div class="breakdown">${rows}</div>
+    ${fromHistory?'':`<p style="color:var(--muted);margin:0">${wrong.length?'Wrong answers are now in your mistake bank.':'No wrong answers. Impressive!'}</p>`}
+    <div class="panel" style="width:100%;text-align:left;margin:0"><h2 style="font-size:1.1rem">Review</h2>
+      <div class="chips" id="rvF"><button class="chip" aria-pressed="true" data-f="wrong">Wrong (${wrong.length})</button>${open.length?`<button class="chip" aria-pressed="false" data-f="open">Not answered (${open.length})</button>`:''}${flagged.length?`<button class="chip" aria-pressed="false" data-f="flag">Flagged (${flagged.length})</button>`:''}<button class="chip" aria-pressed="false" data-f="all">All (${r.n})</button></div>
+      <div id="rvL"></div></div>
+    <button class="btn" id="mnew">New mock exam</button><button class="btn ghost" id="mclose">Back</button></div>`;
+  const list=f=>{ const ids=f==='wrong'?wrong:f==='open'?open:f==='flag'?flagged:r.ids; $('rvL').innerHTML=ids.length?ids.map(id=>reviewItem(BYID[id],r.ans[id]==null?null:r.ans[id])).join(''):'<p class="empty">Nothing here.</p>'; };
+  list('wrong');
+  $('mw').querySelectorAll('#rvF .chip').forEach(c=>c.onclick=()=>{ $('mw').querySelectorAll('#rvF .chip').forEach(x=>x.setAttribute('aria-pressed',x===c)); list(c.dataset.f); });
+  $('mnew').onclick=()=>{ $('overlay').innerHTML=''; newMock(); };
+  $('mclose').onclick=()=>{ $('overlay').innerHTML=''; show('mock'); };
+  $('mw').parentElement.scrollTop=0;
+}
+window.addEventListener('pagehide',()=>{ if(M) mPause(); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&M) mPause(); else if(M){ M.resumed=Date.now(); } });
+
+// ---------- keyboard ----------
+document.addEventListener('keydown',e=>{
+  if($('modal').innerHTML||document.body.classList.contains('show-auth')) return;
+  if(/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')) return;
+  const k=e.key.toLowerCase(), idx='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
+  if(Z){
+    if(e.key==='Escape'){ $('zx')&&$('zx').click(); return; }
+    if(Z.state==='ask'&&idx>=0&&$('zchk')){ zSelect(idx); return; }
+    if(e.key==='Enter'){ e.preventDefault(); if(e.repeat) return; const now=Date.now(); if(now-(window.__le||0)<400) return; window.__le=now;
+      if(Z.state==='ask'){ zCheck(); } else { const c=$('zcont')||$('zdone'); if(c) c.click(); } }
+    return;
+  }
+  if(M&&$('mprev')){
+    if(idx>=0){ mSelect(idx); return; }
+    if(e.key==='ArrowRight'||e.key==='Enter'){ e.preventDefault(); if(e.repeat) return; $('mnext').click(); }
+    else if(e.key==='ArrowLeft'){ $('mprev').click(); }
+    return;
+  }
+  if(e.key==='Escape'&&$('modal').innerHTML) closeModal();
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('modal').innerHTML){ e.stopImmediatePropagation(); closeModal(); } },true);
+
+// ---------- start ----------
+Okad.init({subject:'org126',localKey:'org126-v1',busy:()=>!!$('overlay').innerHTML,onStart(state){
+  S=Object.assign(defaults(),state||{});
+  save();   // uploads progress carried over from guest use right after logging in
+  const h=location.hash.slice(1);
+  show(['chapters','mock','mistakes'].includes(h)?h:'chapters');
+}});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
