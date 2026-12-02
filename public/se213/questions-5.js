@@ -1,4 +1,4 @@
-// MikroSti question bank, part 5: extra theory (concept) questions for the units that had few.
+// SE-213 question bank, part 5: extra theory (concept) questions for the units that had few.
 // These also appear in the learning path. See questions-2.js for the format.
 (function(){
 const M=(q,o,e,st)=>({t:'mc',q,o,a:0,e,st});

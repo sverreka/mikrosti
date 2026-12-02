@@ -1,4 +1,4 @@
-// MikroSti question bank, part 2. Every question builds on topics and question types from the
+// SE-213 question bank, part 2. Every question builds on topics and question types from the
 // SE-213 exams (fall 2021–2025). ex:true = taken from a past exam (here: fall 2024).
 // New questions are appended to the end of each unit, so existing progress keeps working.
 // Each question carries its own step-by-step solution (st). The last step starting with '!' is the rule of thumb.

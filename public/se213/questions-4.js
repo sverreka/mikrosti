@@ -1,4 +1,4 @@
-// MikroSti question bank, part 4: the Problem 3 parts from the fall 2021 (Covmed), fall 2022 (Jane and Denise)
+// SE-213 question bank, part 4: the Problem 3 parts from the fall 2021 (Covmed), fall 2022 (Jane and Denise)
 // and fall 2023 (Norwegian Apples) exams that were not in the bank yet. See questions-2.js for the format.
 (function(){
 const M=(q,o,e,st,ex)=>({t:'mc',q,o,a:0,e,st,ex:!!ex});

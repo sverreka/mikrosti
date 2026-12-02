@@ -1,5 +1,5 @@
 // Written practice (exam Problem 2): "Is the statement correct? Justify your answer."
-// year: the fall exam the statement is from (null = exam-style statement written for MikroSti).
+// year: the fall exam the statement is from (null = exam-style statement written for this site).
 // a: true if the statement is correct. m: model answer (based on the answer keys where available).
 // k: checklist of what the examiner looks for. Score: wrong verdict 0, right verdict without justification 2,
 // otherwise 2 + 8 × (share of the checklist covered), as in the SE-213 answer keys.

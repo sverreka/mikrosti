@@ -1,4 +1,4 @@
-// MikroSti question bank, part 3 (units 7–12). See questions-2.js for the format.
+// SE-213 question bank, part 3 (units 7–12). See questions-2.js for the format.
 (function(){
 const M=(q,o,e,st,ex)=>({t:'mc',q,o,a:0,e,st,ex:!!ex});
 const N=(q,a,tol,e,st,ex)=>({t:'num',q,a,tol,e,st,ex:!!ex});
