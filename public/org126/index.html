@@ -198,14 +198,19 @@ function startQuiz(cfg){
   $('zx').onclick=()=>{ $('overlay').innerHTML=''; Z=null; show(currentView); };
   zRender();
 }
-function optsHtml(q,sel,reveal){
-  return `<div class="opts" role="group" aria-label="Answer options">${q.o.map((o,i)=>{let c='opt';if(sel===i)c+=' sel';if(reveal){if(i===q.a)c+=' right';else if(sel===i)c+=' wrong';}return `<button class="${c}" data-v="${i}" ${reveal?'disabled':''}><span class="n">${L4[i]}</span><span>${esc(o)}</span></button>`;}).join('')}</div>`;
+// Answer options are shown in a shuffled order (true/false keeps True first). data-v is the original index.
+function newOrder(q){ const o=q.o.map((_,i)=>i); return q.o.length>2?shuffle(o):o; }
+const ordOf=(q,ord)=>ord&&ord.length===q.o.length?ord:q.o.map((_,i)=>i);
+const letter=(ord,i)=>L4[ord.indexOf(i)];
+function optsHtml(q,sel,reveal,ord){
+  ord=ordOf(q,ord);
+  return `<div class="opts" role="group" aria-label="Answer options">${ord.map((i,pos)=>{const o=q.o[i];let c='opt';if(sel===i)c+=' sel';if(reveal){if(i===q.a)c+=' right';else if(sel===i)c+=' wrong';}return `<button class="${c}" data-v="${i}" ${reveal?'disabled':''}><span class="n">${L4[pos]}</span><span>${esc(o)}</span></button>`;}).join('')}</div>`;
 }
 function zRender(){
-  const q=Z.qs[Z.i]; Z.sel=null; Z.state='ask';
+  const q=Z.qs[Z.i]; Z.sel=null; Z.state='ask'; Z.ord=newOrder(q);
   $('zprog').style.width=(Z.i/Z.qs.length*100)+'%'; $('zc').textContent=(Z.i+1)+'/'+Z.qs.length;
   const w=$('zw');
-  w.innerHTML=`<div class="qtag" style="color:${COLORS[q.ch-1]}">Chapter ${q.ch} · ${esc(CH[q.ch-1])}</div><p class="qtext">${esc(q.q)}</p>${optsHtml(q,null,false)}`;
+  w.innerHTML=`<div class="qtag" style="color:${COLORS[q.ch-1]}">Chapter ${q.ch} · ${esc(CH[q.ch-1])}</div><p class="qtext">${esc(q.q)}</p>${optsHtml(q,null,false,Z.ord)}`;
   w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); w.parentElement.scrollTop=0;
   w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>zSelect(+b.dataset.v));
   zFootAsk();
@@ -223,12 +228,12 @@ function zCheck(){
   if(Z.sel==null||Z.state!=='ask') return;
   const q=Z.qs[Z.i], ok=Z.sel===q.a; Z.state='fb';
   record(q,ok); save();
-  const p=Z.per[q.ch]=Z.per[q.ch]||{c:0,n:0}; p.n++; if(ok){p.c++;Z.right++;} else Z.missed.push({q,sel:Z.sel});
-  const w=$('zw'); w.querySelector('.opts').outerHTML=optsHtml(q,Z.sel,true);
+  const p=Z.per[q.ch]=Z.per[q.ch]||{c:0,n:0}; p.n++; if(ok){p.c++;Z.right++;} else Z.missed.push({q,sel:Z.sel,ord:Z.ord});
+  const w=$('zw'); w.querySelector('.opts').outerHTML=optsHtml(q,Z.sel,true,Z.ord);
   $('zf').className='lfoot '+(ok?'ok':'bad');
   const praise=['Spot on!','Brilliant!','That’s the way!','Nice work!','Exactly!'];
   $('zfi').innerHTML=`<div class="fb" role="status"><h3>${ok?ICON.ok+praise[Math.floor(Math.random()*praise.length)]:ICON.no+'Not quite'}</h3>
-    ${ok?'':`<div class="cmp"><div><span>Your answer</span>${L4[Z.sel]}. ${esc(q.o[Z.sel])}</div><div><span>Correct answer</span>${L4[q.a]}. ${esc(q.o[q.a])}</div></div>`}
+    ${ok?'':`<div class="cmp"><div><span>Your answer</span>${letter(Z.ord,Z.sel)}. ${esc(q.o[Z.sel])}</div><div><span>Correct answer</span>${letter(Z.ord,q.a)}. ${esc(q.o[q.a])}</div></div>`}
     <p>${esc(q.e)}</p><button class="rep" id="zrep" type="button">Something wrong with this question? Report it</button></div>
     <button class="btn" id="zcont">${Z.i===Z.qs.length-1?'See results':ok?'Continue':'Got it, continue'}</button>`;
   $('zrep').onclick=()=>openReport(q);
@@ -242,15 +247,16 @@ function zDone(){
   document.querySelector('#overlay .lbody').innerHTML=`<div class="result"><div class="medal pop" style="color:${acc>=80?'var(--gold)':'var(--accent)'}">${acc>=80?ICON.crown:ICON.book}</div><h2>${Z.right} of ${n} correct</h2>
     <div class="tiles"><div class="tile"><div class="h" style="background:var(--ok)">Correct</div><div class="v">${Z.right}/${n}</div></div><div class="tile"><div class="h" style="background:var(--accent)">Accuracy</div><div class="v">${acc}%</div></div><div class="tile"><div class="h" style="background:#f07a1a">Streak</div><div class="v">${S.streak}</div></div></div>
     ${Object.keys(Z.per).length>1?`<div class="breakdown">${rows}</div>`:''}
-    ${Z.missed.length?`<div class="panel" style="width:100%;text-align:left;margin:0"><h2 style="font-size:1.1rem">Review what you missed</h2>${Z.missed.map(m=>reviewItem(m.q,m.sel)).join('')}</div>`:'<p style="color:var(--ok);margin:0;font-weight:800">Everything right. Well done!</p>'}
+    ${Z.missed.length?`<div class="panel" style="width:100%;text-align:left;margin:0"><h2 style="font-size:1.1rem">Review what you missed</h2>${Z.missed.map(m=>reviewItem(m.q,m.sel,m.ord)).join('')}</div>`:'<p style="color:var(--ok);margin:0;font-weight:800">Everything right. Well done!</p>'}
     <button class="btn" id="zagain">New round</button><button class="btn ghost" id="zdone">Back</button></div>`;
   const cfg={title:Z.title,pool:Z.title.startsWith('Mistakes')?Z.pool.filter(isMistake):Z.pool,n:Z.n,order:Z.order,color:Z.color};
   $('zagain').onclick=()=>{ if(!cfg.pool.length){ $('overlay').innerHTML=''; Z=null; show(currentView); return; } startQuiz(cfg); };
   $('zdone').onclick=()=>{ $('overlay').innerHTML=''; Z=null; show(currentView); };
   $('zdone').focus();
 }
-function reviewItem(q,sel){
-  return `<div class="rev"><p class="q">${esc(q.q)}</p>${sel==null?'<p class="yo">Not answered</p>':sel!==q.a?`<p class="yo">Your answer: ${L4[sel]}. ${esc(q.o[sel])}</p>`:''}<p class="co">${sel===q.a?'Your answer (correct)':'Correct'}: ${L4[q.a]}. ${esc(q.o[q.a])}</p><p class="ex">${esc(q.e)}</p></div>`;
+function reviewItem(q,sel,ord){
+  ord=ordOf(q,ord);
+  return `<div class="rev"><p class="q">${esc(q.q)}</p>${sel==null?'<p class="yo">Not answered</p>':sel!==q.a?`<p class="yo">Your answer: ${letter(ord,sel)}. ${esc(q.o[sel])}</p>`:''}<p class="co">${sel===q.a?'Your answer (correct)':'Correct'}: ${letter(ord,q.a)}. ${esc(q.o[q.a])}</p><p class="ex">${esc(q.e)}</p></div>`;
 }
 
 // ---------- report ----------
@@ -315,7 +321,7 @@ function mRender(){
   $('mprog').style.width=(answered/M.ids.length*100)+'%';
   $('mtime').textContent=mmss(M.spent+(Date.now()-M.resumed));
   const w=$('mw');
-  w.innerHTML=`<div class="qtag" style="color:var(--muted)">Question ${M.i+1} of ${M.ids.length} · ${answered} answered</div><p class="qtext">${esc(q.q)}</p>${optsHtml(q,sel==null?null:sel,false)}
+  w.innerHTML=`<div class="qtag" style="color:var(--muted)">Question ${M.i+1} of ${M.ids.length} · ${answered} answered</div><p class="qtext">${esc(q.q)}</p>${optsHtml(q,sel==null?null:sel,false,mOrd(q))}
     <button class="flagbtn" id="mflag" aria-pressed="${!!M.flag[q.id]}">${M.flag[q.id]?'Flagged':'Flag for review'}</button>`;
   w.parentElement.scrollTop=0;
   w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>mSelect(+b.dataset.v));
@@ -327,6 +333,7 @@ function mRender(){
   $('mnext').onclick=()=>{ if(last) mOverview(); else { M.i++; S.mock=M; save(); mRender(); } };
   $('mgrid').onclick=mOverview;
 }
+function mOrd(q){ M.ord=M.ord||{}; if(!M.ord[q.id]){ M.ord[q.id]=newOrder(q); S.mock=M; save(); } return M.ord[q.id]; }
 function mSelect(v){ const q=BYID[M.ids[M.i]]; if(v>=q.o.length) return; M.ans[q.id]=v; S.mock=M; save(); $('mw').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v)); $('mprog').style.width=(Object.keys(M.ans).length/M.ids.length*100)+'%'; }
 function mOverview(){
   const n=M.ids.length, answered=M.ids.filter(id=>M.ans[id]!=null).length, flagged=M.ids.filter(id=>M.flag[id]).length, open=n-answered;
@@ -346,7 +353,7 @@ function mSubmit(){
   run.ids.forEach(id=>{ const q=BYID[id], a=run.ans[id], ok=a===q.a; const p=per[q.ch]=per[q.ch]||[0,0]; p[1]++; if(ok){p[0]++;score++;} if(a!=null) record(q,ok); });
   const res={t:Date.now(),dur:run.spent,score,n:run.ids.length,per};
   S.mocks=(S.mocks||[]).concat(res).slice(-30);
-  S.lastMock={ids:run.ids,ans:run.ans,flag:run.flag,score,n:run.ids.length,dur:run.spent,t:res.t,per};
+  S.lastMock={ids:run.ids,ans:run.ans,flag:run.flag,ord:run.ord||{},score,n:run.ids.length,dur:run.spent,t:res.t,per};
   S.mock=null; save(); M=null;
   mockResults(S.lastMock,false);
 }
@@ -368,7 +375,7 @@ function mockResults(r,fromHistory){
       <div class="chips" id="rvF"><button class="chip" aria-pressed="true" data-f="wrong">Wrong (${wrong.length})</button>${open.length?`<button class="chip" aria-pressed="false" data-f="open">Not answered (${open.length})</button>`:''}${flagged.length?`<button class="chip" aria-pressed="false" data-f="flag">Flagged (${flagged.length})</button>`:''}<button class="chip" aria-pressed="false" data-f="all">All (${r.n})</button></div>
       <div id="rvL"></div></div>
     <button class="btn" id="mnew">New mock exam</button><button class="btn ghost" id="mclose">Back</button></div>`;
-  const list=f=>{ const ids=f==='wrong'?wrong:f==='open'?open:f==='flag'?flagged:r.ids; $('rvL').innerHTML=ids.length?ids.map(id=>reviewItem(BYID[id],r.ans[id]==null?null:r.ans[id])).join(''):'<p class="empty">Nothing here.</p>'; };
+  const list=f=>{ const ids=f==='wrong'?wrong:f==='open'?open:f==='flag'?flagged:r.ids; $('rvL').innerHTML=ids.length?ids.map(id=>reviewItem(BYID[id],r.ans[id]==null?null:r.ans[id],r.ord&&r.ord[id])).join(''):'<p class="empty">Nothing here.</p>'; };
   list('wrong');
   $('mw').querySelectorAll('#rvF .chip').forEach(c=>c.onclick=()=>{ $('mw').querySelectorAll('#rvF .chip').forEach(x=>x.setAttribute('aria-pressed',x===c)); list(c.dataset.f); });
   $('mnew').onclick=()=>{ $('overlay').innerHTML=''; newMock(); };
@@ -385,13 +392,13 @@ document.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase(), idx='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
   if(Z){
     if(e.key==='Escape'){ $('zx')&&$('zx').click(); return; }
-    if(Z.state==='ask'&&idx>=0&&$('zchk')){ zSelect(idx); return; }
+    if(Z.state==='ask'&&idx>=0&&$('zchk')){ if(idx<Z.ord.length) zSelect(Z.ord[idx]); return; }
     if(e.key==='Enter'){ e.preventDefault(); if(e.repeat) return; const now=Date.now(); if(now-(window.__le||0)<400) return; window.__le=now;
       if(Z.state==='ask'){ zCheck(); } else { const c=$('zcont')||$('zdone'); if(c) c.click(); } }
     return;
   }
   if(M&&$('mprev')){
-    if(idx>=0){ mSelect(idx); return; }
+    if(idx>=0){ const ord=mOrd(BYID[M.ids[M.i]]); if(idx<ord.length) mSelect(ord[idx]); return; }
     if(e.key==='ArrowRight'||e.key==='Enter'){ e.preventDefault(); if(e.repeat) return; $('mnext').click(); }
     else if(e.key==='ArrowLeft'){ $('mprev').click(); }
     return;
