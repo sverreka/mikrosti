@@ -204,7 +204,7 @@ window.Okad={
       if(event==='SIGNED_OUT'&&user){ location.reload(); }
     });
   },
-  save, flush,
+  save, flush, client:()=>sb,
   user:()=>user, displayName, login:()=>openAuth('login'), account:openAccount,
   ready:()=>!!sb,
   // Progress in every subject (for the front page). Returns {se213:data|null, org126:data|null}
