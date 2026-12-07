@@ -105,7 +105,7 @@ function org126(s){
   const qs=s&&s.q?Object.values(s.q):[];
   if(!qs.length&&!(s&&s.mocks&&s.mocks.length)){ el.innerHTML='<span>Not started yet</span>'; return; }
   const known=qs.filter(r=>r.s>=1).length, best=s.mocks&&s.mocks.length?Math.max(...s.mocks.map(m=>m.score)):null;
-  const total=s.total||514;
+  const total=s.total||576;
   el.innerHTML=`${known} of ${total} questions mastered <span>${best!=null?`· best mock exam ${best}/120`:''}${s.mock?' · mock exam in progress':''}</span><div class="bar" style="margin-top:6px"><i style="width:${pct(known,total)}%;background:#e0662b"></i></div>`;
 }
 Okad.init({subject:null,onStart:async()=>{
