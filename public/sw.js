@@ -1,7 +1,7 @@
 // økad service worker: makes the site installable and usable offline.
 // Pages and scripts: network first (so updates show up right away), cached copy when offline.
 // Fonts, icons and the login library: cached after the first visit. Supabase requests are never cached.
-const CACHE = 'okad-v13';
+const CACHE = 'okad-v14';
 const SHELL = ['./', './index.html', './privacy.html', './common/style.css', './common/auth.js', './common/theme.css', './icon.svg', './icon-192.png', './manifest.webmanifest',
   './se213/', './se213/index.html', './se213/questions-2.js', './se213/questions-3.js', './se213/questions-4.js', './se213/questions-5.js',
   './se213/gen-2.js', './se213/gen-3.js', './se213/gen-4.js', './se213/written-qs.js',
