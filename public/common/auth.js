@@ -205,7 +205,9 @@ window.Okad={
     });
   },
   save, flush,
-  user:()=>user, displayName, login:()=>openAuth('login'), account:openAccount,
+  user:()=>user, displayName,
+  rpc:(name,args)=>sb.rpc(name,args),
+  async setName(name){ const {data,error}=await sb.auth.updateUser({data:{display_name:name}}); if(error) throw error; user=data.user; markAccount(); }, login:()=>openAuth('login'), account:openAccount,
   ready:()=>!!sb,
   // Progress in every subject (for the front page). Returns {se213:data|null, org126:data|null}
   async allProgress(){
