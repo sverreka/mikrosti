@@ -115,6 +115,7 @@ a.brand{text-decoration:none;display:flex;align-items:baseline}
 
 <script src="questions.js"></script>
 <script src="../common/auth.js"></script>
+<script src="voice.js"></script>
 <script>
 (function(){
 // ---------- data ----------
@@ -215,7 +216,7 @@ function viewChapters(el){
     <div class="big"><b>${k}</b><span style="font-weight:800;color:var(--muted)">of ${QS.length} questions mastered</span></div>
     <div class="bar"><i style="width:${pct(k,QS.length)}%;background:var(--ok)"></i></div>
     <p>${seen?`${seen} questions seen · ${tot.c+tot.w} answers, ${pct(tot.c,tot.c+tot.w)} % right.`:'Pick a chapter to start. “Mastered” means you answered it correctly the last time you saw it.'}</p>
-    <button class="btn" id="mixGo">Mixed practice: choose chapters</button></div>
+    <button class="btn" id="mixGo">Mixed practice: choose chapters</button>${window.OrgVoice&&OrgVoice.canSpeak?`<p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)">Hands-free: tap the headphones at the top of a quiz to hear the questions read aloud and answer by saying A, B, C or D.</p>`:''}</div>
     <div class="chlist">${CH.map((t,i)=>{const c=i+1,s=chStats(c);return `<button class="chap" data-ch="${c}"><span class="num" style="background:${COLORS[i]}">${c}</span><span><span class="t">${esc(t)}</span><span class="m" style="display:block">${s.known}/${s.n} mastered${s.mist?`<span class="badge">${s.mist} mistake${s.mist>1?'s':''}</span>`:''}</span><span class="bar" style="display:block"><i style="width:${pct(s.known,s.n)}%;background:${COLORS[i]}"></i></span></span><span class="go">Quiz ›</span></button>`;}).join('')}</div>`;
   el.querySelectorAll('.chap').forEach(b=>b.onclick=()=>openChapter(+b.dataset.ch));
   $('mixGo').onclick=openMix;
@@ -297,10 +298,11 @@ function startQuiz(cfg){
   const qs=pickSet(cfg.pool,cfg.n,cfg.order);
   Z={...cfg,qs,i:0,sel:null,state:'ask',right:0,missed:[],per:{}};
   $('overlay').innerHTML=`<div class="lesson" role="dialog" aria-modal="true" aria-label="${esc(cfg.title)}">
-    <div class="lhead"><button class="x" id="zx" aria-label="Quit">${ICON.x}</button><div class="bar"><i id="zprog" style="width:0"></i></div><div class="hearts" style="color:var(--muted)"><span id="zc"></span></div></div>
+    <div class="lhead"><button class="x" id="zx" aria-label="Quit">${ICON.x}</button><div class="bar"><i id="zprog" style="width:0"></i></div>${window.OrgVoice?OrgVoice.button():''}<div class="hearts" style="color:var(--muted)"><span id="zc"></span></div></div>${window.OrgVoice?OrgVoice.bar():''}
     <div class="lbody"><div class="qwrap" id="zw"></div></div>
     <div class="lfoot" id="zf"><div class="in" id="zfi"></div></div></div>`;
-  $('zx').onclick=()=>{ $('overlay').innerHTML=''; Z=null; show(currentView); };
+  $('zx').onclick=()=>{ window.OrgVoice&&OrgVoice.stop(); $('overlay').innerHTML=''; Z=null; show(currentView); };
+  window.OrgVoice&&OrgVoice.bind(()=>Z);
   zRender();
 }
 // Answer options are shown in a shuffled order (true/false keeps True first). data-v is the original index.
@@ -319,6 +321,7 @@ function zRender(){
   w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); w.parentElement.scrollTop=0;
   w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>zSelect(+b.dataset.v));
   zFootAsk();
+  window.OrgVoice&&OrgVoice.ask(Z);
 }
 function zSelect(v){ if(Z.state!=='ask'||v>=Z.qs[Z.i].o.length) return; Z.sel=v; $('zw').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v)); zFootAsk(); }
 function zSkipCandidate(){ const used=new Set(Z.qs.map(q=>q.id).concat(Z.skipped||[])); const pool=Z.pool.filter(q=>!used.has(q.id)); return pool.length?pool.sort((a,b)=>rank(a)-rank(b))[0]:null; }
@@ -343,10 +346,12 @@ function zCheck(){
     <button class="btn" id="zcont">${Z.i===Z.qs.length-1?'See results':ok?'Continue':'Got it, continue'}</button>`;
   $('zrep').onclick=()=>openReport(q);
   const c=$('zcont'); c.onclick=zNext; c.focus();
+  window.OrgVoice&&OrgVoice.feedback(Z,q,ok,Z.sel,Z.ord);
 }
 function zNext(){ Z.i++; if(Z.i<Z.qs.length) zRender(); else zDone(); }
 function zDone(){
   const n=Z.qs.length, acc=pct(Z.right,n);
+  window.OrgVoice&&OrgVoice.done(Z.right,n);
   $('zprog').style.width='100%'; $('zf').style.display='none';
   const rows=Object.keys(Z.per).map(c=>{const p=Z.per[c];return `<div class="brow"><span>Chapter ${c}</span><span style="text-align:right;font-variant-numeric:tabular-nums">${p.c}/${p.n}</span></div><div class="bar" style="height:8px;margin-bottom:6px"><i style="width:${p.c/p.n*100}%;background:${COLORS[c-1]}"></i></div>`;}).join('');
   document.querySelector('#overlay .lbody').innerHTML=`<div class="result"><div class="medal pop" style="color:${acc>=80?'var(--gold)':'var(--accent)'}">${acc>=80?ICON.crown:ICON.book}</div><h2>${Z.right} of ${n} correct</h2>
@@ -356,7 +361,7 @@ function zDone(){
     <button class="btn" id="zagain">New round</button><button class="btn ghost" id="zdone">Back</button></div>`;
   const cfg={title:Z.title,pool:Z.title.startsWith('Mistakes')?Z.pool.filter(isMistake):Z.pool,n:Z.n,order:Z.order,color:Z.color};
   $('zagain').onclick=()=>{ if(!cfg.pool.length){ $('overlay').innerHTML=''; Z=null; show(currentView); return; } startQuiz(cfg); };
-  $('zdone').onclick=()=>{ $('overlay').innerHTML=''; Z=null; show(currentView); };
+  $('zdone').onclick=()=>{ window.OrgVoice&&OrgVoice.stop(); $('overlay').innerHTML=''; Z=null; show(currentView); };
   $('zdone').focus();
 }
 function reviewItem(q,sel,ord){
