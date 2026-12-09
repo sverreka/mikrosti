@@ -84,6 +84,15 @@
         <span class="btn">Open Innovasjon og entreprenørskap</span>
       </div>
     </a>
+    <a class="subj" href="be209/" id="s-be209">
+      <div class="band" style="background:#2e9e6f"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#15803d"/><rect x="11" y="10" width="26" height="30" rx="3" fill="#fff"/><path d="M16 18h16M16 24h16M16 30h10" stroke="#15803d" stroke-width="2.6" stroke-linecap="round"/><circle cx="33" cy="34" r="6" fill="#f0a500"/></svg>
+        <div><div class="code">BE-209-1</div><h2>Finansregnskap og rapportering</h2></div></div>
+      <div class="body">
+        <ul><li>Kræsjkurs: de fem viktigste temaene med sammendrag</li><li>Øvingsspørsmål og regneoppgaver med løsning</li><li>Tidligere eksamener (V24, H24, V25) med rettet fasit</li></ul>
+        <div class="prog" id="p-be209"></div>
+        <span class="btn">Open Finansregnskap og rapportering</span>
+      </div>
+    </a>
   </section>
   <p class="askmail">Need access to a course? Tap <b>Ask for access</b> on the course, or email <a href="mailto:kontaktokad@gmail.com?subject=Access%20to%20%C3%B8kad">kontaktokad@gmail.com</a>. Write your name, the email you signed up with, which course you need, and a few words about who you are (for example your class or how we know each other).</p>
   <section class="how">
@@ -104,6 +113,13 @@ function se213(s){
   const lv=Object.values(s.lvl||{}).filter(v=>v>=1).length;
   el.innerHTML=`${s.xp} XP · ${s.streak||0} day streak <span>· ${lv} lesson${lv===1?'':'s'} done${s.best!=null?` · best practice exam ${s.best}/120`:''}</span>`;
 }
+function be209(s){
+  const el=document.getElementById('p-be209');
+  const qs=s&&s.q?Object.values(s.q):[];
+  if(!qs.length){ el.innerHTML='<span>Not started yet</span>'; return; }
+  const known=qs.filter(r=>r.s>=1).length, total=s.total||141;
+  el.innerHTML=`${known} of ${total} questions mastered<div class="bar" style="margin-top:6px"><i style="width:${pct(known,total)}%;background:#2e9e6f"></i></div>`;
+}
 function org126(s){
   const el=document.getElementById('p-org126');
   const qs=s&&s.q?Object.values(s.q):[];
@@ -115,14 +131,14 @@ function org126(s){
 Okad.init({subject:null,onStart:async()=>{
   const u=Okad.user();
   const loc=k=>read(k+(u?':'+u.id:''))||(u?null:read(k));
-  se213(loc('mikrosti-se213-v1')); org126(loc('org126-v1'));
-  if(u){ const all=await Okad.allProgress(); if(all.se213) se213(all.se213); if(all.org126) org126(all.org126); }
+  se213(loc('mikrosti-se213-v1')); org126(loc('org126-v1')); be209(loc('be209-v1'));
+  if(u){ const all=await Okad.allProgress(); if(all.se213) se213(all.se213); if(all.org126) org126(all.org126); if(all.be209) be209(all.be209); }
 }});
 // Course cards follow the access the admin has given (common/gate.js)
 function cards(){
   if(!window.OkadGate||!OkadGate.access||OkadGate.access.open) return;
   const admin=OkadGate.isAdmin();
-  ['se213','org126'].forEach(c=>{
+  ['se213','org126','be209'].forEach(c=>{
     const a=document.getElementById('s-'+c), btn=a.querySelector('.btn'), st=OkadGate.status(c);
     a.classList.toggle('locked',st!=='approved');
     if(st==='approved'){ btn.textContent=btn.dataset.label||btn.textContent; btn.classList.remove('ghost'); a.onclick=null; return; }

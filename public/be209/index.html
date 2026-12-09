@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finansregnskap og rapportering · BE-209-1 · økad</title>
+<meta name="description" content="Kræsjkurs i BE-209-1 Finansregnskap og rapportering: de fem viktigste temaene, sammendrag, øvingsspørsmål og tidligere eksamener med løsning.">
+<meta name="theme-color" content="#2f5bd8">
+<link rel="canonical" href="https://xn--kad-zna.no/be209/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="økad">
+<meta property="og:title" content="BE-209-1 Finansregnskap og rapportering: kræsjkurs">
+<meta property="og:description" content="De fem viktigste temaene, øvingsspørsmål og tidligere eksamener med løsning.">
+<meta property="og:url" content="https://xn--kad-zna.no/be209/">
+<meta property="og:image" content="https://xn--kad-zna.no/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../common/gate.js" data-course="be209"></script>
+<style>
+a.brand{text-decoration:none;display:flex;align-items:baseline}
+body,button,input{font-feature-settings:"calt" 0}
+.brand .home{font-size:1.1em;margin-right:6px;color:var(--muted)}
+.tabs{grid-template-columns:repeat(3,1fr)}
+.stat.ok{color:var(--ok)}
+.chlist{display:grid;gap:10px;margin:14px 0}
+.chap{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;text-align:left;width:100%;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;padding:12px 14px;font:inherit}
+.chap .num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.2rem}
+.chap .t{font-weight:700;line-height:1.25}
+.chap .s{color:var(--muted);font-size:.86rem;margin-top:2px;line-height:1.35}
+.chap .m{color:var(--muted);font-weight:600;font-size:.82rem;margin-top:6px}
+.chap .bar{height:8px;margin-top:6px}
+.chap .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chap .acts .btn{width:auto;margin:0;padding:9px 14px;font-size:.92rem}
+.secthead{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 4px}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:99px;background:var(--bad-bg);color:var(--bad);margin-left:6px}
+.big{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px}
+.big b{font-size:2.2rem;color:var(--accent);line-height:1}
+.opt .n{font-weight:800}
+.warn{background:color-mix(in srgb,var(--gold) 16%,var(--surface));border-radius:12px;padding:10px 12px;font-weight:600;margin:10px 0}
+.qtext{white-space:pre-line}
+/* theory */
+.th h3{margin:18px 0 6px;font-size:1.08rem}
+.th h3:first-child{margin-top:0}
+.th p,.th li{line-height:1.55}
+.th ul,.th ol{padding-left:20px;margin:6px 0}
+.fml{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem;background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-left:3px solid var(--accent);border-radius:8px;padding:8px 10px;margin:8px 0;line-height:1.45}
+.ex{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:8px 0;font-size:.94rem;line-height:1.55}
+.thcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px;background:var(--surface)}
+.thcard h3{margin:0 0 6px}
+/* cases */
+details.case{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 14px}
+details.case summary{cursor:pointer;padding:10px 12px;font-weight:700;font-size:.92rem;list-style:none}
+details.case summary::before{content:'▸ ';color:var(--muted)}
+details.case[open] summary::before{content:'▾ '}
+details.case .cb{padding:0 12px 12px;font-size:.92rem;overflow-x:auto}
+.ctab{border-collapse:collapse;margin:8px 0 12px;font-size:.86rem;font-variant-numeric:tabular-nums;min-width:260px}
+.ctab th,.ctab td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.ctab td:first-child{white-space:normal;min-width:110px}
+.ctab th{background:var(--bg);font-weight:700}
+.ctab .r{text-align:right}
+.ctab tr.sum td{font-weight:700;border-top:1.5px solid var(--ink)}
+.ctab tr.sp td{border:none;height:8px}
+/* numeric answers */
+.numin{display:flex;align-items:center;gap:8px;margin-top:12px}
+.numin input{flex:1;min-width:0;font:inherit;font-size:1.15rem;font-variant-numeric:tabular-nums;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.numin input:focus{outline:none;border-color:var(--accent)}
+.numin input.right{border-color:var(--ok);background:var(--ok-bg)}
+.numin input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.numin .u{font-weight:700;color:var(--muted)}
+.hint2{font-size:.82rem;color:var(--muted);margin-top:6px}
+.srcl{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:1px}
+.fixnote{background:color-mix(in srgb,var(--gold) 18%,var(--surface));border-radius:10px;padding:8px 10px;font-size:.9rem;margin:8px 0}
+.part{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.part:first-of-type{border-top:none}
+.part .btn{width:auto;margin:0;padding:9px 14px;font-size:.92rem}
+.part small{display:block;color:var(--muted);font-size:.82rem}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev .q{font-weight:700;margin:0 0 6px;white-space:pre-line}
+.rev .yo{color:var(--bad);font-weight:700;margin:0}
+.rev .co{color:var(--ok);font-weight:700;margin:0}
+.rev .ex2{margin:4px 0 0;color:var(--muted)}
+.medal svg{width:100%;height:100%;display:block}
+.tips{margin:6px 0 0;padding-left:18px;line-height:1.6}
+</style>
+<link rel="stylesheet" href="../common/theme.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <a class="brand" href="../" title="Alle fag"><span class="home" aria-hidden="true">‹</span>Finansregnskap og rapportering<small>BE-209-1</small></a>
+    <div class="stats">
+      <span class="stat streak" title="Dager på rad"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5 5 5.6 5 10.5A5 5 0 0 1 7 13c0-2 1-3.4 2-4.3.2 1.6 1 2.6 2 3C11 9 10.8 5.6 12 2z"/></svg><span id="sStreak">0</span></span>
+      <span class="stat ok" title="Spørsmål du kan (riktig sist gang)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span id="sKnown">0</span></span>
+      <span class="stat mist" title="Spørsmål i feilbanken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span id="sMist">0</span></span>
+      <button class="acct guest" id="acct" aria-label="Logg inn">Log in<i id="syncDot"></i></button>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-view="crash">Kræsjkurs</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="exams">Eksamener</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="mistakes">Feil</button>
+  </nav>
+  <main id="view"></main>
+  <footer class="foot"><a href="../privacy.html">Privacy</a></footer>
+</div>
+<div id="overlay"></div>
+<div id="modal"></div>
+
+<script src="content.js"></script>
+<script src="../common/auth.js"></script>
+<script>
+(function(){
+const {TOPICS,THEORY,CASES,Q,EXAMS}=window.BE;
+const BYID={}; Q.forEach(q=>BYID[q.id]=q);
+const CRASH=[1,2,3,4,5];
+const L4='ABCD';
+const ICON={x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>',
+  crown:'<svg viewBox="0 0 64 64"><path d="M10 46 6 18l16 12 10-18 10 18 16-12-4 28z" fill="currentColor"/><rect x="10" y="48" width="44" height="7" rx="3" fill="currentColor"/></svg>',
+  book:'<svg viewBox="0 0 64 64"><path d="M8 12h20a6 6 0 0 1 4 2 6 6 0 0 1 4-2h20v40H36a4 4 0 0 0-4 3 4 4 0 0 0-4-3H8z" fill="currentColor"/></svg>'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const dayDiff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const fmtN=(v,dec)=>Number(v).toLocaleString('nb-NO',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}).replace(/−/g,'−');
+const fmtAns=q=>fmtN(q.num.v,q.num.dec)+(q.num.unit==='%'?' %':q.num.unit==='kr'?' kr':'');
+
+// ---------- state ----------
+let S;
+function defaults(){ return {q:{},streak:0,last:null,ex:{}}; }
+function save(){ hud(); S.total=Q.length; Okad.save(S); }
+const st=q=>S.q[q.id]||null;
+const known=q=>{const r=st(q);return !!(r&&r.s>=1);};
+const isMistake=q=>{const r=st(q);return !!(r&&r.w>0&&r.s===0);};
+function record(q,ok){
+  const r=S.q[q.id]=S.q[q.id]||{c:0,w:0,s:0};
+  if(ok){r.c++;r.s++;} else {r.w++;r.s=0;}
+  const t=today(); if(S.last!==t){ S.streak=(S.last&&dayDiff(S.last,t)===1)?S.streak+1:1; S.last=t; }
+}
+function hud(){
+  if(S.last&&dayDiff(S.last,today())>1) S.streak=0;
+  $('sStreak').textContent=S.streak; $('sKnown').textContent=Q.filter(known).length; $('sMist').textContent=Q.filter(isMistake).length;
+}
+const topicQs=t=>Q.filter(q=>q.t===t);
+function tStats(t){ const qs=topicQs(t); return {n:qs.length,known:qs.filter(known).length,mist:qs.filter(isMistake).length,exam:qs.filter(q=>q.src).length}; }
+
+// ---------- views ----------
+let currentView='crash';
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+function show(v){
+  currentView=v;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));
+  ({crash:viewCrash,exams:viewExams,mistakes:viewMistakes})[v]($('view'));
+  try{history.replaceState(null,'','#'+v);}catch(e){}
+}
+function topicCard(t){
+  const T=TOPICS[t-1], s=tStats(t);
+  return `<div class="chap"><span class="num" style="background:${T.col}">${T.crash?t:'+'}</span><div>
+    <div class="t">${esc(T.n)}</div><div class="s">${esc(T.s)}</div>
+    <div class="m">${s.known}/${s.n} kan · ${s.exam} fra eksamen${s.mist?`<span class="badge">${s.mist} feil</span>`:''}</div>
+    <div class="bar"><i style="width:${pct(s.known,s.n)}%;background:${T.col}"></i></div>
+    <div class="acts"><button class="btn ghost" data-read="${t}">Les sammendrag</button><button class="btn" data-quiz="${t}">Øv (${s.n})</button></div></div></div>`;
+}
+function viewCrash(el){
+  const crashQs=Q.filter(q=>CRASH.includes(q.t)), k=crashQs.filter(known).length;
+  el.innerHTML=`<div class="panel"><h2>Kræsjkurs: de fem viktigste temaene</h2>
+    <div class="big"><b>${k}</b><span style="font-weight:700;color:var(--muted)">av ${crashQs.length} spørsmål i kræsjkurset kan du</span></div>
+    <div class="bar"><i style="width:${pct(k,crashQs.length)}%;background:var(--ok)"></i></div>
+    <p>Les sammendraget for hvert tema, og øv deretter med spørsmål fra kræsjkurset og tidligere eksamener. Fasiten er rettet der det er funnet feil.</p>
+    <button class="btn" id="mixGo">Øv på alle fem temaene (20 spørsmål)</button></div>
+    <div class="chlist">${CRASH.map(topicCard).join('')}</div>
+    <p class="secthead">Utenfor kræsjkurset</p>
+    <div class="chlist" style="margin-top:6px">${topicCard(6)}</div>
+    <div class="panel"><h2 style="font-size:1.05rem">Tips fra kræsjkurset</h2><ul class="tips"><li>Gjør tidligere eksamensoppgaver (se fanen <b>Eksamener</b>).</li><li>Gå videre hvis du står fast. Gjør de oppgavene du kan først.</li><li>Prøv å se hvordan pensum henger sammen.</li><li>Saldering i kontantstrømoppstillingen er ofte det vanskeligste.</li><li>Bruk formelarket når du gjør oppgaver.</li></ul></div>`;
+  el.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>openTheory(+b.dataset.read));
+  el.querySelectorAll('[data-quiz]').forEach(b=>b.onclick=()=>{ const t=+b.dataset.quiz; startQuiz({title:TOPICS[t-1].n,pool:topicQs(t),n:15,order:'smart'}); });
+  $('mixGo').onclick=()=>startQuiz({title:'Alle fem temaene',pool:Q.filter(q=>CRASH.includes(q.t)),n:20,order:'smart'});
+}
+function openTheory(t){
+  const T=TOPICS[t-1], s=tStats(t);
+  $('overlay').innerHTML=`<div class="lesson" role="dialog" aria-modal="true" aria-label="${esc(T.n)}">
+    <div class="lhead"><button class="x" id="tx" aria-label="Lukk">${ICON.x}</button><div style="flex:1;font-weight:700">${T.crash?'Tema '+t+': ':''}${esc(T.n)}</div></div>
+    <div class="lbody"><div class="qwrap th">${THEORY[t].map(c=>`<div class="thcard"><h3>${c.h}</h3>${c.b}</div>`).join('')}</div></div>
+    <div class="lfoot"><div class="in"><button class="btn" id="tgo">Øv på temaet (${s.n} spørsmål, ${s.exam} fra eksamen)</button></div></div></div>`;
+  $('tx').onclick=()=>{ $('overlay').innerHTML=''; show(currentView); };
+  $('tgo').onclick=()=>startQuiz({title:T.n,pool:topicQs(t),n:15,order:'smart'});
+}
+function viewExams(el){
+  el.innerHTML=`<div class="panel"><h2>Tidligere eksamener</h2><p>Oppgavene i samme rekkefølge som på eksamen, med løsning etter hvert svar. Regneoppgavene skriver du inn som tall. Eksamen høst 2023 kommer når selve oppgavesettet er på plass.</p></div>`+
+  EXAMS.map(E=>`<div class="panel"><h2 style="font-size:1.1rem">${esc(E.n)}</h2>${E.parts.map((P,i)=>{const key=E.id+'-'+i, r=(S.ex||{})[key]; const done=P.ids.filter(id=>known(BYID[id])).length;
+    return `<div class="part"><div><b>${esc(P.n)}</b><small>${P.ids.length} spørsmål · ${done} riktig sist gang${r?` · beste runde ${r.best}/${P.ids.length}`:''}</small></div><button class="btn" data-e="${E.id}" data-p="${i}">${r?'Ta igjen':'Start'}</button></div>`;}).join('')}</div>`).join('');
+  el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{ const E=EXAMS.find(x=>x.id===b.dataset.e), P=E.parts[+b.dataset.p];
+    startQuiz({title:E.n+' · '+P.n,pool:P.ids.map(id=>BYID[id]),n:P.ids.length,order:'fixed',exKey:E.id+'-'+b.dataset.p}); });
+}
+function viewMistakes(el){
+  const all=Q.filter(isMistake);
+  if(!all.length){ el.innerHTML=`<div class="panel"><h2>Feilbanken er tom</h2><p>Spørsmål du svarer feil på, havner her. Svarer du riktig neste gang, forsvinner de.</p></div>`; return; }
+  const by=TOPICS.map((T,i)=>({t:i+1,T,qs:all.filter(q=>q.t===i+1)})).filter(x=>x.qs.length);
+  el.innerHTML=`<div class="panel"><h2>${all.length} spørsmål å repetere</h2><p>Riktig svar fjerner spørsmålet fra feilbanken.</p><button class="btn" id="mAll">Øv på ${Math.min(20,all.length)} feil</button></div>
+    <div class="chlist">${by.map(x=>`<button class="chap" data-t="${x.t}" style="grid-template-columns:44px 1fr auto;align-items:center"><span class="num" style="background:${x.T.col}">${x.T.crash?x.t:'+'}</span><span><span class="t">${esc(x.T.n)}</span><span class="m" style="display:block;margin-top:2px">${x.qs.length} feil</span></span><span style="color:var(--accent);font-weight:700">Øv ›</span></button>`).join('')}</div>`;
+  $('mAll').onclick=()=>startQuiz({title:'Feil',pool:all,n:20,order:'random',mist:true});
+  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ const t=+b.dataset.t; startQuiz({title:'Feil · '+TOPICS[t-1].n,pool:all.filter(q=>q.t===t),n:20,order:'random',mist:true}); });
+}
+
+// ---------- quiz engine ----------
+let Z=null;
+function rank(q){ const r=st(q); if(!r) return Math.random(); if(r.s===0) return 1+Math.random(); return 2+Math.min(r.s,3)+Math.random(); }
+function pickSet(pool,n,order){
+  if(order==='fixed') return pool.slice(0,n);
+  // exam questions get a little extra weight, so the round always has some of them
+  const list=order==='random'?shuffle(pool):pool.slice().sort((a,b)=>(rank(a)-(a.src?0.4:0))-(rank(b)-(b.src?0.4:0)));
+  return list.slice(0,n);
+}
+function startQuiz(cfg){
+  const qs=pickSet(cfg.pool,cfg.n,cfg.order);
+  if(!qs.length) return;
+  Z={...cfg,qs,i:0,sel:null,state:'ask',right:0,missed:[],lastCase:null};
+  $('overlay').innerHTML=`<div class="lesson" role="dialog" aria-modal="true" aria-label="${esc(cfg.title)}">
+    <div class="lhead"><button class="x" id="zx" aria-label="Avslutt">${ICON.x}</button><div class="bar"><i id="zprog" style="width:0"></i></div><div class="hearts" style="color:var(--muted)"><span id="zc"></span></div></div>
+    <div class="lbody"><div class="qwrap" id="zw"></div></div>
+    <div class="lfoot" id="zf"><div class="in" id="zfi"></div></div></div>`;
+  $('zx').onclick=()=>{ $('overlay').innerHTML=''; Z=null; show(currentView); };
+  zRender();
+}
+const newOrder=q=>{ const o=q.o.map((_,i)=>i); return q.keep||q.o.length<3?o:shuffle(o); };
+function optsHtml(q,sel,reveal,ord){
+  return `<div class="opts" role="group" aria-label="Svaralternativer">${ord.map((i,pos)=>{let c='opt';if(sel===i)c+=' sel';if(reveal){if(i===q.a)c+=' right';else if(sel===i)c+=' wrong';}return `<button class="${c}" data-v="${i}" ${reveal?'disabled':''}><span class="n">${q.keep?'abcd'[pos]+')':L4[pos]}</span><span>${esc(q.o[i])}</span></button>`;}).join('')}</div>`;
+}
+function caseHtml(q){
+  if(!q.c) return '';
+  const C=CASES[q.c], open=Z.lastCase!==q.c;
+  return `<details class="case" ${open?'open':''}><summary>${esc(C.title)}: oppgavetekst og tall</summary><div class="cb">${C.body}</div></details>`;
+}
+function zRender(){
+  const q=Z.qs[Z.i]; Z.sel=null; Z.state='ask'; Z.ord=q.num?null:newOrder(q);
+  $('zprog').style.width=(Z.i/Z.qs.length*100)+'%'; $('zc').textContent=(Z.i+1)+'/'+Z.qs.length;
+  const T=TOPICS[q.t-1], w=$('zw');
+  w.innerHTML=`${caseHtml(q)}<div class="qtag" style="color:${T.col}">${esc(T.n)}${q.src?`<span class="srcl">${esc(q.src)}</span>`:''}</div><p class="qtext">${esc(q.q)}</p>`+
+    (q.num?`<div class="numin"><input id="zin" inputmode="decimal" autocomplete="off" placeholder="Skriv svaret" aria-label="Svar">${q.num.unit?`<span class="u">${q.num.unit==='%'?'%':'kr'}</span>`:''}</div><p class="hint2">${q.num.unit==='%'?`Oppgi i prosent med ${q.num.dec} desimaler, f.eks. 12,34`:q.num.unit==='kr'?'Skriv beløpet i kroner, f.eks. 1 250 000':`Oppgi med ${q.num.dec} desimaler`}</p>`:optsHtml(q,null,false,Z.ord));
+  Z.lastCase=q.c||null;
+  w.classList.remove('pop'); void w.offsetWidth; w.classList.add('pop'); w.parentElement.scrollTop=0;
+  if(q.num){ const inp=$('zin'); inp.oninput=()=>{ Z.sel=inp.value.trim()||null; zFootAsk(); }; inp.onkeydown=e=>{ if(e.key==='Enter'&&Z.sel!=null){ e.preventDefault(); zCheck(); } }; }
+  else w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>zSelect(+b.dataset.v));
+  zFootAsk();
+}
+function zSelect(v){ if(Z.state!=='ask') return; Z.sel=v; $('zw').querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v)); zFootAsk(); }
+function zFootAsk(){
+  $('zf').className='lfoot';
+  $('zfi').innerHTML=`<button class="btn" id="zchk" ${Z.sel==null?'disabled':''}>Sjekk svaret</button>`;
+  $('zchk').onclick=zCheck;
+}
+function parseNum(s){
+  s=String(s).replace(/\s| |kr|nok|%/gi,'').replace(/[−–]/g,'-');
+  if(/,\d{3}(,|$)/.test(s)&&!/\./.test(s)&&(s.match(/,/g)||[]).length>1) s=s.replace(/,/g,'');   // 1,250,000
+  s=s.replace(/\.(?=\d{3}(\.|$))/g,'');   // 1.250.000
+  s=s.replace(',','.');
+  const v=parseFloat(s); return isNaN(v)?null:v;
+}
+function zCheck(){
+  if(Z.sel==null||Z.state!=='ask') return;
+  const q=Z.qs[Z.i];
+  let ok, given;
+  if(q.num){ given=parseNum(Z.sel); if(given==null){ $('zin').focus(); return; } ok=Math.abs(given-q.num.v)<=q.num.tol; }
+  else ok=Z.sel===q.a;
+  Z.state='fb'; record(q,ok); save();
+  if(ok) Z.right++; else Z.missed.push({q,sel:Z.sel,ord:Z.ord});
+  const w=$('zw');
+  if(q.num){ const inp=$('zin'); inp.disabled=true; inp.classList.add(ok?'right':'wrong'); }
+  else w.querySelector('.opts').outerHTML=optsHtml(q,Z.sel,true,Z.ord);
+  $('zf').className='lfoot '+(ok?'ok':'bad');
+  const right=q.num?fmtAns(q):(q.keep?'abcd'[Z.ord.indexOf(q.a)]+') ':'')+q.o[q.a];
+  $('zfi').innerHTML=`<div class="fb" role="status"><h3>${ok?ICON.ok+['Riktig!','Helt rett!','Bra jobba!','Sånn skal det være!'][Math.floor(Math.random()*4)]:ICON.no+'Ikke helt'}</h3>
+    ${ok?'':`<p><b>Riktig svar:</b> ${esc(right)}</p>`}<p>${esc(q.e)}</p>${q.fix?`<div class="fixnote"><b>Rettet fasit:</b> ${esc(q.fix)}</div>`:''}
+    <button class="rep" id="zrep" type="button">Noe galt med spørsmålet? Gi beskjed</button></div>
+    <button class="btn" id="zcont">${Z.i===Z.qs.length-1?'Se resultatet':'Fortsett'}</button>`;
+  $('zrep').onclick=()=>openReport(q);
+  const c=$('zcont'); c.onclick=zNext; c.focus();
+}
+function zNext(){ Z.i++; if(Z.i<Z.qs.length) zRender(); else zDone(); }
+function zDone(){
+  const n=Z.qs.length, acc=pct(Z.right,n);
+  if(Z.exKey){ S.ex=S.ex||{}; const r=S.ex[Z.exKey]||{best:0}; r.best=Math.max(r.best,Z.right); r.last=Z.right; S.ex[Z.exKey]=r; save(); }
+  $('zprog').style.width='100%'; $('zf').style.display='none';
+  document.querySelector('#overlay .lbody').innerHTML=`<div class="result"><div class="medal pop" style="color:${acc>=80?'var(--gold)':'var(--accent)'}">${acc>=80?ICON.crown:ICON.book}</div><h2>${Z.right} av ${n} riktige</h2>
+    <div class="tiles"><div class="tile"><div class="h" style="background:var(--ok)">Riktige</div><div class="v">${Z.right}/${n}</div></div><div class="tile"><div class="h" style="background:var(--accent)">Treffsikkerhet</div><div class="v">${acc}%</div></div><div class="tile"><div class="h" style="background:#f07a1a">Dager på rad</div><div class="v">${S.streak}</div></div></div>
+    ${Z.missed.length?`<div class="panel" style="width:100%;text-align:left;margin:0"><h2 style="font-size:1.1rem">Se over det du bommet på</h2>${Z.missed.map(m=>reviewItem(m.q,m.sel,m.ord)).join('')}</div>`:'<p style="color:var(--ok);margin:0;font-weight:700">Alt riktig. Bra jobba!</p>'}
+    <button class="btn" id="zagain">${Z.order==='fixed'?'Ta oppgaven igjen':'Ny runde'}</button><button class="btn ghost" id="zdone">Tilbake</button></div>`;
+  const cfg={...Z,pool:Z.mist?Z.pool.filter(isMistake):Z.pool};
+  $('zagain').onclick=()=>{ if(!cfg.pool.length){ $('overlay').innerHTML=''; Z=null; show(currentView); return; } startQuiz({title:cfg.title,pool:cfg.pool,n:cfg.n,order:cfg.order,exKey:cfg.exKey,mist:cfg.mist}); };
+  $('zdone').onclick=()=>{ $('overlay').innerHTML=''; Z=null; show(currentView); };
+  $('zdone').focus();
+}
+function reviewItem(q,sel,ord){
+  const yours=q.num?String(sel):(q.keep?'abcd'[ord.indexOf(sel)]+') ':'')+q.o[sel];
+  const right=q.num?fmtAns(q):(q.keep?'abcd'[ord.indexOf(q.a)]+') ':'')+q.o[q.a];
+  return `<div class="rev"><p class="q">${esc(q.q.length>260?q.q.slice(q.q.lastIndexOf('\n\n')+2)||q.q:q.q)}</p><p class="yo">Ditt svar: ${esc(yours)}</p><p class="co">Riktig: ${esc(right)}</p><p class="ex2">${esc(q.e)}</p></div>`;
+}
+
+// ---------- report ----------
+function closeModal(){ $('modal').innerHTML=''; }
+function openReport(q){
+  const m=$('modal');
+  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rtitle"><div class="card pop">
+    <div class="row"><div><div class="qtag">Gi beskjed</div><h2 id="rtitle">Hva er galt?</h2></div><button class="x" id="rclose" aria-label="Lukk">${ICON.x}</button></div>
+    <div class="rchips">${['Fasiten er feil','Spørsmålet er uklart','Skrivefeil','Forklaringen er feil'].map(t=>`<button type="button" class="chip" aria-pressed="false">${t}</button>`).join('')}</div>
+    <label for="rmsg" style="font-weight:700;font-size:.85rem">Detaljer (valgfritt)</label>
+    <textarea id="rmsg" class="rtext" maxlength="900"></textarea>
+    <p class="amsg" id="rstat" role="status"></p><button class="btn" id="rsend">Send</button></div></div>`;
+  const chips=[...m.querySelectorAll('.chip')]; chips.forEach(c=>c.onclick=()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true'));
+  m.querySelector('.sheet').addEventListener('click',e=>{if(e.target.classList.contains('sheet'))closeModal();});
+  $('rclose').onclick=closeModal;
+  $('rsend').onclick=async()=>{
+    const msg=[chips.filter(c=>c.getAttribute('aria-pressed')==='true').map(c=>c.textContent).join(', '),$('rmsg').value.trim()].filter(Boolean).join(': ');
+    const s=$('rstat'),b=$('rsend');
+    if(msg.length<3){s.className='amsg err';s.textContent='Velg en grunn eller skriv noen ord.';return;}
+    b.disabled=true;b.textContent='Sender …';
+    try{ await Okad.report('be209-'+q.id,(q.q+' | '+(q.num?'Svar: '+fmtAns(q):q.o.map((o,i)=>L4[i]+'. '+o).join(' / ')+' | Fasit: '+L4[q.a])).slice(0,1990),msg.slice(0,1000)); s.className='amsg ok'; s.textContent='Takk! Beskjeden er sendt.'; b.textContent='Sendt'; setTimeout(closeModal,1200); }
+    catch(e){ s.className='amsg err'; s.textContent='Kunne ikke sende. Prøv igjen litt senere.'; b.disabled=false; b.textContent='Send'; }
+  };
+}
+
+// ---------- keyboard ----------
+document.addEventListener('keydown',e=>{
+  if($('modal').innerHTML){ if(e.key==='Escape') closeModal(); return; }
+  if(!Z) return;
+  const q=Z.qs[Z.i];
+  if(Z.state==='ask'&&!q.num){ const k=e.key.toLowerCase(), idx='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k); if(idx>=0&&idx<Z.ord.length){ zSelect(Z.ord[idx]); return; } if(e.key==='Enter'&&Z.sel!=null){ e.preventDefault(); zCheck(); } }
+  else if(Z.state==='fb'&&e.key==='Enter'&&!e.repeat&&!(document.activeElement&&document.activeElement.tagName==='BUTTON')){ e.preventDefault(); zNext(); }
+});
+
+// ---------- start ----------
+Okad.init({subject:'be209',localKey:'be209-v1',busy:()=>!!$('overlay').innerHTML,onStart(state){
+  S=Object.assign(defaults(),state||{});
+  save();
+  const h=location.hash.slice(1);
+  show(['crash','exams','mistakes'].includes(h)?h:'crash');
+}});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) window.addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
+})();
+</script>
+<script data-goatcounter="https://okad.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

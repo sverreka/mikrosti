@@ -1,11 +1,12 @@
 // økad service worker: makes the site installable and usable offline.
 // Pages and scripts: network first (so updates show up right away), cached copy when offline.
 // Fonts, icons and the login library: cached after the first visit. Supabase requests are never cached.
-const CACHE = 'okad-v27';
+const CACHE = 'okad-v29';
 const SHELL = ['./', './index.html', './privacy.html', './common/style.css', './common/auth.js','./common/gate.js', './common/theme.css', './icon.svg', './icon-192.png', './manifest.webmanifest',
   './se213/', './se213/index.html', './se213/questions-2.js', './se213/questions-3.js', './se213/questions-4.js', './se213/questions-5.js',
   './se213/gen-2.js', './se213/gen-3.js', './se213/gen-4.js', './se213/written-qs.js',
-  './org126/', './org126/index.html', './org126/questions.js'];
+  './org126/', './org126/index.html', './org126/questions.js',
+  './be209/', './be209/index.html', './be209/content.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

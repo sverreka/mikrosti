@@ -8,7 +8,7 @@ const URL_='https://pnjtryajarpitojzpkzd.supabase.co', KEY='sb_publishable_wsyQP
 const me=document.currentScript;
 const ROOT=(me&&me.src)?new URL('..',me.src).href:'/';
 const COURSE=me&&me.dataset.course||null, ADMIN=!!(me&&me.hasAttribute('data-admin'));
-const NAMES={se213:'Mikroøkonomi (SE-213-1)',org126:'Innovasjon og entreprenørskap (ORG-126-1)'};
+const NAMES={se213:'Mikroøkonomi (SE-213-1)',org126:'Innovasjon og entreprenørskap (ORG-126-1)',be209:'Finansregnskap og rapportering (BE-209-1)'};
 const CACHE='okad-access';
 const de=document.documentElement;
 const sb=window.supabase?window.supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
