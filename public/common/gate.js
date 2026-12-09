@@ -116,6 +116,7 @@ function showCourse(st){
     <p style="text-align:center;color:var(--muted,#71717a);font-size:.9rem">Logged in as ${esc(state.user.email)}</p>
     <p class="gmsg" role="status"></p>
     ${!st?'<button class="gbtn" id="gReq">Ask for access</button>':st==='pending'?'<button class="gbtn" id="gCheck">Check again</button>':''}
+    <p style="text-align:center;font-size:.88rem;color:var(--muted,#71717a)">Or email <a href="mailto:kontaktokad@gmail.com?subject=Access%20to%20%C3%B8kad" style="color:inherit;font-weight:600">kontaktokad@gmail.com</a> and tell us who you are</p>
     <a class="gbtn ghost" href="${ROOT}">All courses</a>
     <p style="text-align:center;margin-top:12px"><button class="glink" id="gOut">Log out</button></p>${foot}`);
   const r=box.querySelector('#gReq'); if(r) r.onclick=async()=>{ r.disabled=true; try{ await request(COURSE); decide(); }catch(e){ msg(nice(e),'err'); r.disabled=false; } };
@@ -151,7 +152,13 @@ ready(async()=>{
   if(!sb){ showError('Could not load the login service. Check your internet connection.'); return; }
   let session=null;
   try{ const r=await sb.auth.getSession(); session=r.data&&r.data.session; }catch(e){}
-  if(!session){ showLogin('login'); return; }
+  if(!session){
+    // a confirmation link that failed (expired, already used, wrong address) comes back with #error=...
+    const h=new URLSearchParams(location.hash.slice(1)), err=h.get('error_description')||h.get('error');
+    if(err&&history.replaceState) history.replaceState(null,'',location.pathname);
+    showLogin('login',err?[/expired|invalid/i.test(err)?'That link has expired or was already used. Try logging in; if your email is not confirmed yet, create the account again to get a new link.':'The link did not work: '+err,'err']:null);
+    return;
+  }
   state.user=session.user;
   const c=cached();
   if(c){ state.access=c; decide(); }                      // fast start (and offline): use the last known access, then re-check
