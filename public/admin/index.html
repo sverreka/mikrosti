@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · økad</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../common/style.css">
+<link rel="stylesheet" href="../common/theme.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../common/gate.js" data-admin></script>
+<style>
+.app{max-width:780px}
+.adtabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 10px}
+.adsearch{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);margin-bottom:10px}
+.ucard{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.ucard.req{border-color:#f59e0b}
+.ucard b{font-weight:600;overflow-wrap:anywhere}
+.ucard .em{display:block;font-size:.92rem;overflow-wrap:anywhere}
+.ucard small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.crow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.crow .cn{font-weight:600;font-size:.92rem}
+.crow .cs{display:block;font-size:.8rem;font-weight:600;margin-top:2px}
+.cs.approved{color:var(--good,#16a34a)}.cs.pending{color:#b45309}.cs.denied{color:var(--bad)}.cs.none{color:var(--muted)}
+.ubtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ubtns button{font:inherit;font-size:.86rem;font-weight:600;padding:7px 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.ubtns .yes{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ubtns .no{color:var(--bad)}
+.ubtns button:disabled{opacity:.5}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:1px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><a class="brand" href="../" style="text-decoration:none;color:inherit">økad <small>Admin</small></a></header>
+  <main>
+    <div class="panel">
+      <h2>Course access</h2>
+      <p>Everyone must log in to use økad. Here you decide who can open each course. New users ask for access from the front page, and their requests show up under <b>Requests</b>.</p>
+      <div class="chips adtabs" id="tabs"></div>
+      <input class="adsearch" id="q" type="search" placeholder="Search name or email" aria-label="Search name or email">
+      <div id="list"><p class="empty">Loading …</p></div>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+const COURSES=[['se213','Mikroøkonomi','SE-213-1'],['org126','Innovasjon og entreprenørskap','ORG-126-1']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>t?new Date(t).toLocaleString('nb-NO',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'never';
+let rows=[], tab=null;
+const st=(r,c)=>r.is_admin?'approved':(r.courses[c]&&r.courses[c].status)||'none';
+const hasReq=r=>!r.is_admin&&COURSES.some(([c])=>st(r,c)==='pending');
+async function load(){
+  const {data,error}=await OkadGate.client().rpc('admin_list_access');
+  if(error){ $('list').innerHTML=`<p class="empty">Could not load the list: ${esc(error.message)}</p>`; return; }
+  rows=(data||[]).map(r=>Object.assign(r,{courses:r.courses||{}}));
+  if(!tab) tab=rows.some(hasReq)?'req':'all';
+  draw();
+}
+function draw(){
+  const nReq=rows.filter(hasReq).length;
+  const tabs=[['req',`Requests (${nReq})`],['all',`Everyone (${rows.length})`]].concat(COURSES.map(([c,n])=>[c,`${n} (${rows.filter(r=>st(r,c)==='approved').length})`]));
+  $('tabs').innerHTML=tabs.map(([k,l])=>`<button class="chip" aria-pressed="${tab===k}" data-t="${k}">${esc(l)}</button>`).join('');
+  $('tabs').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; draw(); });
+  const q=$('q').value.trim().toLowerCase();
+  const list=rows.filter(r=>(tab==='all'||(tab==='req'?hasReq(r):st(r,tab)==='approved'))&&(!q||(r.name+' '+r.email).toLowerCase().includes(q)));
+  if(!list.length){ $('list').innerHTML=`<p class="empty">${tab==='req'?'No requests waiting.':'No one here.'}</p>`; return; }
+  $('list').innerHTML=list.map(r=>`<div class="ucard ${hasReq(r)?'req':''}" data-id="${r.user_id}">
+    <b>${esc(r.name||'(no name)')}</b>${r.is_admin?'<span class="badge">Admin</span>':''}<span class="em">${esc(r.email)}</span>
+    <small>Signed up ${fmt(r.created_at)} · last login ${fmt(r.last_sign_in_at)}</small>
+    ${COURSES.map(([c,n,code])=>{ const s=st(r,c), info=r.courses[c]||{};
+      const label=r.is_admin?'Admin: access to everything':{approved:'✓ Has access',pending:'Asked '+fmt(info.requested_at),denied:'Denied',none:'No access'}[s];
+      const btns=r.is_admin?'':s==='approved'?'<button class="no" data-s="none">Remove access</button>':s==='pending'?'<button class="yes" data-s="approved">Approve</button><button class="no" data-s="denied">Deny</button>':s==='denied'?'<button class="yes" data-s="approved">Give access</button><button data-s="none">Let them ask again</button>':'<button class="yes" data-s="approved">Give access</button>';
+      return `<div class="crow" data-c="${c}"><div><span class="cn">${esc(n)}</span> <span style="color:var(--muted);font-size:.8rem;white-space:nowrap">${code}</span><span class="cs ${s}">${esc(label)}</span></div><div class="ubtns">${btns}</div></div>`; }).join('')}
+  </div>`).join('');
+  $('list').querySelectorAll('.crow button').forEach(b=>b.onclick=async()=>{
+    const card=b.closest('.ucard'), row=b.closest('.crow'), id=card.dataset.id, c=row.dataset.c, s=b.dataset.s;
+    row.querySelectorAll('button').forEach(x=>x.disabled=true);
+    const {error}=await OkadGate.client().rpc('admin_set_access',{p_user:id,p_course:c,p_status:s});
+    if(error){ row.querySelectorAll('button').forEach(x=>x.disabled=false); let p=row.querySelector('.amsg'); if(!p){ p=document.createElement('p'); p.className='amsg err'; row.firstElementChild.appendChild(p); } p.textContent='Could not save: '+error.message; return; }
+    const r=rows.find(x=>x.user_id===id);
+    if(s==='none') delete r.courses[c]; else r.courses[c]=Object.assign({},r.courses[c],{status:s,decided_at:new Date().toISOString()});
+    draw();
+  });
+}
+$('q').oninput=draw;
+document.addEventListener('okad-gate',e=>{ if(e.detail&&e.detail.admin) load(); });
+if(window.OkadGate&&OkadGate.isAdmin()&&!document.documentElement.classList.contains('gate-wait')) load();
+})();
+</script>
+</body>
+</html>

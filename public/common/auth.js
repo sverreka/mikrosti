@@ -165,6 +165,7 @@ function openAccount(){
     <div class="row"><div><div class="qtag">Account</div><h2 id="actitle">${esc(nm||user.email)}</h2></div><button class="x" id="acclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" width="26" height="26"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <p style="color:var(--muted);margin:10px 0 4px">${esc(user.email)}</p>
     <p id="syncTxt" style="font-weight:700;margin:4px 0 14px">${statusText()}</p>
+    ${window.OkadGate&&OkadGate.isAdmin()?`<a class="btn ghost" href="${ROOT}admin/" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">Admin: manage access</a>`:''}
     <button class="btn ghost" id="aclogout">Log out</button>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap"><a href="${ROOT}privacy.html" style="color:var(--muted);font-weight:700;font-size:.85rem">Privacy</a><button class="link" id="acdel" style="color:var(--bad)">Delete account</button></div>
     <div id="acdelbox" hidden><p style="color:var(--ink);font-weight:700;margin:10px 0 6px">This permanently deletes your account and your progress in all subjects. It can’t be undone.</p><p class="amsg" id="acdelmsg"></p><button class="btn danger" id="acdelyes">Yes, delete everything</button></div></div></div>`;
@@ -191,7 +192,7 @@ window.Okad={
     const b=$('acct'); if(b) b.onclick=openAccount;
     const configured=/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(CFG.supabaseUrl)&&CFG.supabaseAnonKey&&!/^YOUR/.test(CFG.supabaseAnonKey);
     if(!configured||!window.supabase){ if(b) b.hidden=true; startGuest(); return; }
-    sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    sb=(window.OkadGate&&OkadGate.client())||window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     sb.auth.onAuthStateChange((event,session)=>{
       if(event==='PASSWORD_RECOVERY'){ openAuth('reset'); return; }
       if(event==='INITIAL_SESSION'&&!booted){

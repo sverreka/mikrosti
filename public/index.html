@@ -24,6 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common/style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="common/gate.js"></script>
 <style>
 .hero{padding:28px 0 6px}
 .hero h1{font-size:2.1rem}
@@ -32,6 +33,7 @@
 @media (max-width:700px){.subjects{grid-template-columns:1fr}}
 .subj{display:flex;flex-direction:column;background:var(--surface);border:2px solid var(--line);border-bottom-width:5px;border-radius:22px;overflow:hidden;color:var(--ink);text-decoration:none;transition:transform .12s}
 .subj:hover{transform:translateY(-2px)}
+.subj.locked .band{filter:grayscale(.75);opacity:.8}.subj.locked:hover{transform:none}
 .subj .band{padding:16px 18px 14px;color:#fff;display:flex;align-items:center;gap:14px}
 .subj .band svg{width:46px;height:46px;flex:none}
 .subj .code{font-weight:800;font-size:.78rem;letter-spacing:.08em;opacity:.9}
@@ -60,7 +62,7 @@
   </header>
   <section class="hero">
     <h1>Choose a subject</h1>
-    <p>Practice for your exams with short lessons, quizzes and mock exams. Free to use. Log in to save your progress and continue on any device.</p>
+    <p>Practice for your exams with short lessons, quizzes and mock exams. Free to use. Your progress is saved to your account, so you can continue on any device.</p>
   </section>
   <section class="subjects">
     <a class="subj" href="se213/" id="s-se213">
@@ -114,6 +116,23 @@ Okad.init({subject:null,onStart:async()=>{
   se213(loc('mikrosti-se213-v1')); org126(loc('org126-v1'));
   if(u){ const all=await Okad.allProgress(); if(all.se213) se213(all.se213); if(all.org126) org126(all.org126); }
 }});
+// Course cards follow the access the admin has given (common/gate.js)
+function cards(){
+  if(!window.OkadGate||!OkadGate.access||OkadGate.access.open) return;
+  const admin=OkadGate.isAdmin();
+  ['se213','org126'].forEach(c=>{
+    const a=document.getElementById('s-'+c), btn=a.querySelector('.btn'), st=OkadGate.status(c);
+    a.classList.toggle('locked',st!=='approved');
+    if(st==='approved'){ btn.textContent=btn.dataset.label||btn.textContent; btn.classList.remove('ghost'); a.onclick=null; return; }
+    btn.dataset.label=btn.dataset.label||btn.textContent;
+    btn.textContent=st==='pending'?'⏳ Waiting for approval':st==='denied'?'No access':'🔒 Ask for access';
+    btn.classList.add('ghost');
+    a.onclick=async e=>{ e.preventDefault(); if(st) return; btn.textContent='Sending …'; try{ await OkadGate.request(c); }catch(err){ btn.textContent='Could not send. Try again'; return; } cards(); };
+  });
+  let link=document.getElementById('adminLink');
+  if(admin&&!link){ link=document.createElement('a'); link.id='adminLink'; link.href='admin/'; link.textContent='Admin'; document.querySelector('.foot').prepend(link,' · '); }
+}
+document.addEventListener('okad-gate',cards); cards();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 })();
 </script>
